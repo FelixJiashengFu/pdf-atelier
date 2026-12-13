@@ -34,10 +34,9 @@ for (const [pkg, sheets] of SOURCES) {
     text = text.replace(/\/\*[^*]*\*\/\s*@font-face\s*\{[^}]*\}/g, block =>
       /cyrillic|greek|vietnamese/.test(block) && !pkg.includes('sc') ? '' : block)
     text = text.replace(/,?\s*url\([^)]*\.woff\)\s*format\('woff'\)/g, '')
-    text = text.replace(/url\(([^)]+?\.woff2)\)/g, (_, ref) => {
-      const clean = ref.replace(/^['"]|['"]$/g, '')
-      const name = path.basename(clean)
-      const src = path.join(dir, clean)
+    text = text.replace(/url\(\s*['"]?([^'")]+?\.woff2)['"]?\s*\)/g, (_, ref) => {
+      const name = path.basename(ref)
+      const src = path.join(dir, ref)
       fs.copyFileSync(src, path.join(out, slug, name))
       bytes += fs.statSync(src).size
       return `url(${slug}/${name})`

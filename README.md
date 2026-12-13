@@ -1,14 +1,62 @@
-# PDF 工坊 · dsh-pdf-atelier
+# PDF 工坊 · PDF Atelier
 
-让 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 交付真正有品味的 PDF。模型只管写内容，配色、字体、间距、封面、章节页、目录和页眉都由插件根据文档主题决定，绝不是白底黑字。
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的 Markdown 排版插件。用同一份正文，可以排成带扉页的研究报告、藏书风格的长文，也可以做成一页讲义。
 
-![六份不同主题的文档：封面与内页](media/preview.png)
+**31 套主题　·　10 种封面构图　·　7 种章节标题　·　[18 份可复制样稿](TEMPLATES.md)**
+
+| [光谱蓝](TEMPLATES.md#spectrum) | [雾山](TEMPLATES.md#mist) | [鎏金乐章](TEMPLATES.md#sonata) |
+| --- | --- | --- |
+| [![光谱蓝封面](media/editions/spectrum-1.jpg)](TEMPLATES.md#spectrum) | [![雾山封面](media/editions/mist-1.jpg)](TEMPLATES.md#mist) | [![鎏金乐章封面](media/editions/sonata-1.jpg)](TEMPLATES.md#sonata) |
+| ![谱图练习内页](media/editions/spectrum-2.jpg) | ![山行散记内页](media/editions/mist-2.jpg) | ![音乐会节目内页](media/editions/sonata-2.jpg) |
+
+## 从模板开始
+
+在 DeepSeek Harness 里可以直接说：
+
+> 用「光谱蓝」把这份氢谱笔记排成 PDF，保留化学位移表和原始积分，单独做封面。
+
+> 展示自然系列的模板。我想看「雾山」的样稿，再用它排我的游记。
+
+> 用「牛津藏书」排版这篇英文综述，纸张用 Letter，封面换成我上传的图。
+
+### 选择一本样稿
+
+点开名字即可查看实际封面、内页和完整的工具参数。所有图案都在本地生成。
+
+| 系列 | 学术与研读 · `study` | 艺术与人文 · `arts` | 山水与自然 · `nature` |
+| --- | --- | --- | --- |
+| 01 | [光谱蓝 · spectrum](TEMPLATES.md#spectrum) | [青花 · porcelain](TEMPLATES.md#porcelain) | [蕨叶标本 · fern](TEMPLATES.md#fern) |
+| 02 | [紫晶切面 · crystal](TEMPLATES.md#crystal) | [绢扇 · silk](TEMPLATES.md#silk) | [雾山 · mist](TEMPLATES.md#mist) |
+| 03 | [牛津藏书 · folio](TEMPLATES.md#folio) | [鎏金乐章 · sonata](TEMPLATES.md#sonata) | [沙丘日落 · dune](TEMPLATES.md#dune) |
+| 04 | [蓝晒图纸 · blueprint](TEMPLATES.md#blueprint) | [银幕余晖 · cinema](TEMPLATES.md#cinema) | [航海图志 · atlas](TEMPLATES.md#atlas) |
+| 05 | [松绿黑板 · chalk](TEMPLATES.md#chalk) | [白墙画廊 · gallery](TEMPLATES.md#gallery) | [极光 · aurora](TEMPLATES.md#aurora) |
+| 06 | [羊皮纸札 · vellum](TEMPLATES.md#vellum) | [蔷薇笺 · rose](TEMPLATES.md#rose) | [芦汀 · reed](TEMPLATES.md#reed) |
+
+### 工具调用
+
+- 给 `atelier_themes` 传 `{"collection":"study","brief":"核磁共振谱图"}`，只看学术系列并按内容排序。用 `classic` 浏览原来的 13 套。
+- 传 `{"theme":"光谱蓝"}` 查看选定主题。18 套新主题会返回可直接传给 `atelier_pdf` 的 `starter` 对象。请替换示例内容和输出路径。
+- `atelier_pdf` 接受中文名、英文名或 ID。需要独立封面时请选择 `report` 或 `book`，短文自动模式会使用页首。下面的参数会生成封面和一个有编号的章节。
+
+```json
+{
+  "path": "reports/field-notes.pdf",
+  "theme": "雾山",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "山中半日",
+  "subtitle": "沿溪而行的三次停留",
+  "body": "# 石桥边\\n\\n雨停了。石桥下的水声越来越近。\\n\\n:::quote\\n我等了片刻，云里露出一截白墙。\\n:::"
+}
+```
+
+可用 `cover_layout` 单独换构图。新版有 `horizon`（横向全幅）、`spine`（侧栏书脊）、`cameo`（圆形藏书纹）、`window`（方窗）、`arch`（拱门）、`bookplate`（双线书框）。原有的 `field`、`split`、`paper`、`scroll` 仍可使用。竖排 `scroll` 适合不超过 16 字的中文标题，其他标题会回退到横排 `paper`。
 
 ## 它做什么
 
 装上之后，你只要说「把这些做成 PDF」。模型会调用 `atelier_pdf`，写一份带扩展语法的 Markdown，插件负责其余全部：
 
-- **主题跟着内容走。** 插件读标题、简介和正文，在 13 套完整的设计方向里选一套。化学用试剂青配六元环分子纹样，数学用致敬 Byrne《几何原本》的三原色，古典文学用宣纸朱砂配竖排书名和印章，天文通篇深色配星轨，财报用墨绿配黄铜。
+- **主题跟着内容走。** 插件读标题、简介和正文，在 31 套完整的设计方向里选一套。化学用试剂青配六元环分子纹样，数学用致敬 Byrne《几何原本》的三原色，古典文学用宣纸朱砂配竖排书名和印章，天文通篇深色配星轨，财报用墨绿配黄铜。
 - **每份文档都有自己的封面。** 封面和章节页的矢量插图由标题生成，同一份文档每次相同，不同文档各不相同。也可以传入自己的图片。
 - **版式是设计好的。** 真实页码的目录、章节页、带章名的页眉、分部页、自动编号的图表、不跨页的图注。中文排版按中文规矩来：中西文自动留白、全角引号、标点挤压。
 - **读得出问题。** 生成后插件把 PDF 读回来，自动收紧版式以消除只剩几行的尾页，并把「这一章连续 1500 字没有任何图」这样的评审意见返回给模型，让它改完再交付。
@@ -20,7 +68,7 @@
 | 工具 | 做什么 |
 |---|---|
 | `atelier_pdf` | 扩展 Markdown → 完整设计好的 PDF |
-| `atelier_themes` | 列出设计方向，并按主题排序 |
+| `atelier_themes` | 按系列浏览、按内容推荐，按名称取样稿 |
 | `atelier_formula` | LaTeX → 不依赖字体的 SVG / PNG |
 | `atelier_figure` | 声明式几何图、函数图 → SVG / PNG |
 | `atelier_convert` | 公式、SVG 或图片文件 → 可嵌入的图片，并清洗外来 SVG |
@@ -62,7 +110,9 @@ Table: 紧贴表格前的这一行是表注。
 
 组件：`key`、`note`、`tip`、`warn`、`example`、`summary`、`theorem`、`definition`、`lemma`、`proof`、`lead`、`quote`、`stats`、`steps`、`timeline`、`glossary`、`cards`、`columns`、`compare`、`aside`、`part`、`pagebreak`。
 
-## 设计方向
+## 经典系列 · `classic`
+
+![经典系列的封面与内页](media/preview.png)
 
 | id | 名称 | 适合 |
 |---|---|---|
@@ -119,7 +169,10 @@ dsh plugin --profile desktop add github:FelixJiashengFu/dsh-pdf-atelier
 npm install
 npm test
 npm run samples
+npm run gallery
 ```
+
+`npm run gallery` 用 Chrome 渲染 18 份样稿，再用 Poppler 的 `pdftoppm` 生成封面、内页和 `TEMPLATES.md`。也可以用 `npm run gallery -- mist silk` 只重绘指定主题。
 
 `npm run fonts` 从开发依赖里挑出主题用到的字体文件，重新生成 `assets/fonts`。
 

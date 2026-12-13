@@ -1,6 +1,6 @@
 {
   "name": "dsh-pdf-atelier",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "PDF atelier for DeepSeek Harness: turn Markdown into a beautifully art-directed PDF whose palette, typography, cover art and page layout follow the document's subject, with font-free LaTeX, geometry and function figures, charts and image conversion built in.",
   "type": "module",
   "main": "lib/index.js",
@@ -50,7 +50,8 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "fonts": "node scripts/vendor-fonts.mjs",
-    "samples": "node scripts/samples.mjs"
+    "samples": "node scripts/samples.mjs",
+    "gallery": "node scripts/gallery.mjs"
   },
   "dependencies": {
     "@jaxzhou/dsh-mathmatic-symbol": "^0.1.2",
