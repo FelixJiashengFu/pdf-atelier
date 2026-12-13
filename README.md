@@ -1,13 +1,18 @@
 # PDF 工坊 · PDF Atelier
 
-[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的 Markdown 排版插件。用同一份正文，可以排成带扉页的研究报告、藏书风格的长文，也可以做成一页讲义。
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的 Markdown 排版插件与独立 CLI。用同一份正文，可以排成带扉页的研究报告、藏书风格的长文、暗色战略简报，也可以做成一页讲义或手账。
 
-**31 套主题　·　10 种封面构图　·　7 种章节标题　·　[18 份可复制样稿](TEMPLATES.md)**
+**43 套主题　·　14 种封面构图　·　9 种章节标题　·　12 种图表与原生流程图　·　[30 份图文模板册](TEMPLATES.md)（43 套全部内置样稿）**
 
-| [光谱蓝](TEMPLATES.md#spectrum) | [雾山](TEMPLATES.md#mist) | [鎏金乐章](TEMPLATES.md#sonata) |
+| [光谱蓝](TEMPLATES.md#spectrum) | [黑曜简报](TEMPLATES.md#monolith) | [经纬年报](TEMPLATES.md#meridian) |
 | --- | --- | --- |
-| [![光谱蓝封面](media/editions/spectrum-1.jpg)](TEMPLATES.md#spectrum) | [![雾山封面](media/editions/mist-1.jpg)](TEMPLATES.md#mist) | [![鎏金乐章封面](media/editions/sonata-1.jpg)](TEMPLATES.md#sonata) |
-| ![谱图练习内页](media/editions/spectrum-2.jpg) | ![山行散记内页](media/editions/mist-2.jpg) | ![音乐会节目内页](media/editions/sonata-2.jpg) |
+| [![光谱蓝封面](media/editions/spectrum-1.jpg)](TEMPLATES.md#spectrum) | [![黑曜简报封面](media/editions/monolith-1.jpg)](TEMPLATES.md#monolith) | [![经纬年报封面](media/editions/meridian-1.jpg)](TEMPLATES.md#meridian) |
+| ![谱图练习内页](media/editions/spectrum-2.jpg) | ![架构简报内页](media/editions/monolith-2.jpg) | ![宏观研报内页](media/editions/meridian-2.jpg) |
+
+| [雾山](TEMPLATES.md#mist) | [鎏金乐章](TEMPLATES.md#sonata) | [茶陶](TEMPLATES.md#kiln) |
+| --- | --- | --- |
+| [![雾山封面](media/editions/mist-1.jpg)](TEMPLATES.md#mist) | [![鎏金乐章封面](media/editions/sonata-1.jpg)](TEMPLATES.md#sonata) | [![茶陶封面](media/editions/kiln-1.jpg)](TEMPLATES.md#kiln) |
+| ![山行散记内页](media/editions/mist-2.jpg) | ![音乐会节目内页](media/editions/sonata-2.jpg) | ![岩茶品鉴内页](media/editions/kiln-2.jpg) |
 
 ## 从模板开始
 
@@ -15,51 +20,76 @@
 
 > 用「光谱蓝」把这份氢谱笔记排成 PDF，保留化学位移表和原始积分，单独做封面。
 
-> 展示自然系列的模板。我想看「雾山」的样稿，再用它排我的游记。
+> 用「黑曜简报」排一份系统架构评审 PDF，用流程图画出接入链路，页码显示总页数，加上「内部审阅」水印。
 
-> 用「牛津藏书」排版这篇英文综述，纸张用 Letter，封面换成我上传的图。
+> 用「牛津藏书」排版这篇英文综述，纸张用 B5，封面换成我上传的图。
 
 ### 选择一本样稿
 
-点开名字即可查看实际封面、内页和完整的工具参数。所有图案都在本地生成。
+点开名字即可查看实际封面、内页和完整的工具参数。所有矢量版画、图表和流程图都在本地离线生成。
 
-| 系列 | 学术与研读 · `study` | 艺术与人文 · `arts` | 山水与自然 · `nature` |
-| --- | --- | --- | --- |
-| 01 | [光谱蓝 · spectrum](TEMPLATES.md#spectrum) | [青花 · porcelain](TEMPLATES.md#porcelain) | [蕨叶标本 · fern](TEMPLATES.md#fern) |
-| 02 | [紫晶切面 · crystal](TEMPLATES.md#crystal) | [绢扇 · silk](TEMPLATES.md#silk) | [雾山 · mist](TEMPLATES.md#mist) |
-| 03 | [牛津藏书 · folio](TEMPLATES.md#folio) | [鎏金乐章 · sonata](TEMPLATES.md#sonata) | [沙丘日落 · dune](TEMPLATES.md#dune) |
-| 04 | [蓝晒图纸 · blueprint](TEMPLATES.md#blueprint) | [银幕余晖 · cinema](TEMPLATES.md#cinema) | [航海图志 · atlas](TEMPLATES.md#atlas) |
-| 05 | [松绿黑板 · chalk](TEMPLATES.md#chalk) | [白墙画廊 · gallery](TEMPLATES.md#gallery) | [极光 · aurora](TEMPLATES.md#aurora) |
-| 06 | [羊皮纸札 · vellum](TEMPLATES.md#vellum) | [蔷薇笺 · rose](TEMPLATES.md#rose) | [芦汀 · reed](TEMPLATES.md#reed) |
+| 序号 | 学术与研读 · `study` | 艺术与人文 · `arts` | 山水与自然 · `nature` | 商业与工程 · `work` | 风物与生活 · `life` |
+| --- | --- | --- | --- | --- | --- |
+| 01 | [光谱蓝 · spectrum](TEMPLATES.md#spectrum) | [青花 · porcelain](TEMPLATES.md#porcelain) | [蕨叶标本 · fern](TEMPLATES.md#fern) | [黑曜简报 · monolith](TEMPLATES.md#monolith) | [茶陶 · kiln](TEMPLATES.md#kiln) |
+| 02 | [紫晶切面 · crystal](TEMPLATES.md#crystal) | [绢扇 · silk](TEMPLATES.md#silk) | [雾山 · mist](TEMPLATES.md#mist) | [经纬年报 · meridian](TEMPLATES.md#meridian) | [节气历 · almanac](TEMPLATES.md#almanac) |
+| 03 | [牛津藏书 · folio](TEMPLATES.md#folio) | [鎏金乐章 · sonata](TEMPLATES.md#sonata) | [沙丘日落 · dune](TEMPLATES.md#dune) | [铸工手册 · foundry](TEMPLATES.md#foundry) | [柑橘手账 · citrus](TEMPLATES.md#citrus) |
+| 04 | [蓝晒图纸 · blueprint](TEMPLATES.md#blueprint) | [银幕余晖 · cinema](TEMPLATES.md#cinema) | [航海图志 · atlas](TEMPLATES.md#atlas) | [律笺 · verdict](TEMPLATES.md#verdict) | [和纸樱墨 · washi](TEMPLATES.md#washi) |
+| 05 | [松绿黑板 · chalk](TEMPLATES.md#chalk) | [白墙画廊 · gallery](TEMPLATES.md#gallery) | [极光 · aurora](TEMPLATES.md#aurora) | [模数网格 · modula](TEMPLATES.md#modula) | [黑胶夜话 · vinyl](TEMPLATES.md#vinyl) |
+| 06 | [羊皮纸札 · vellum](TEMPLATES.md#vellum) | [蔷薇笺 · rose](TEMPLATES.md#rose) | [芦汀 · reed](TEMPLATES.md#reed) | [遥测 · telemetry](TEMPLATES.md#telemetry) | [木作志 · timber](TEMPLATES.md#timber) |
 
 ### 工具调用
 
-- 给 `atelier_themes` 传 `{"collection":"study","brief":"核磁共振谱图"}`，只看学术系列并按内容排序。用 `classic` 浏览原来的 13 套。
-- 传 `{"theme":"光谱蓝"}` 查看选定主题。18 套新主题会返回可直接传给 `atelier_pdf` 的 `starter` 对象。请替换示例内容和输出路径。
-- `atelier_pdf` 接受中文名、英文名或 ID。需要独立封面时请选择 `report` 或 `book`，短文自动模式会使用页首。下面的参数会生成封面和一个有编号的章节。
+- 给 `atelier_themes` 传 `{"collection":"work","brief":"安全审计报告"}`，只看商业与工程系列并按内容排序。可选系列：`classic`、`study`、`arts`、`nature`、`work`、`life`。
+- 传 `{"theme":"黑曜简报"}` 查看选定主题。**全部 43 套主题**均返回可直接传给 `atelier_pdf` 的 `starter` 对象。请替换示例内容和输出路径。
+- `atelier_pdf` 接受中文名、英文名或 ID，并原生支持 Markdown 顶部 **YAML Frontmatter**（`title`、`theme`、`page_size`、`watermark` 等，显式工具参数优先级高于 Frontmatter）。
 
 ```json
 {
-  "path": "reports/field-notes.pdf",
-  "theme": "雾山",
+  "path": "reports/architecture-review.pdf",
+  "theme": "黑曜简报",
   "doc_type": "report",
+  "page_size": "A4",
+  "page_numbers": "of_total",
+  "watermark": "内部审阅",
+  "footer_note": "Architecture Board · Q4",
   "number_chapters": true,
-  "title": "山中半日",
-  "subtitle": "沿溪而行的三次停留",
-  "body": "# 石桥边\\n\\n雨停了。石桥下的水声越来越近。\\n\\n:::quote\\n我等了片刻，云里露出一截白墙。\\n:::"
+  "title": "事件总线演进",
+  "subtitle": "核心热链路隔离与延迟治理",
+  "body": "# 链路设计\n\n:::stats\n- 38 ms | P99 延迟 | 下降 61%\n- 99.97% | 可用性\n:::"
 }
 ```
 
-可用 `cover_layout` 单独换构图。新版有 `horizon`（横向全幅）、`spine`（侧栏书脊）、`cameo`（圆形藏书纹）、`window`（方窗）、`arch`（拱门）、`bookplate`（双线书框）。原有的 `field`、`split`、`paper`、`scroll` 仍可使用。竖排 `scroll` 适合不超过 16 字的中文标题，其他标题会回退到横排 `paper`。
+可用 `cover_layout` 单独换封面构图（共 14 种）：
+- 经典构图：`field`、`split`、`paper`、`scroll`（竖排，适合不超过 16 字中文标题）
+- 藏书构图：`horizon`（横向全幅）、`spine`（侧栏书脊）、`cameo`（圆形藏书纹）、`window`（方窗）、`arch`（拱门）、`bookplate`（双线书框）
+- 出版构图：`frame`（画廊内框）、`ribbon`（顶带横幅）、`banderole`（满版书腰）、`corner`（瑞士角标网格）
+
+支持 5 种纸张尺寸：`A4`、`Letter`、`B5`、`A5`、`A4-landscape`，以及 `watermark`（内页斜向水印）、`footer_note`（左下角自定义页脚）、`page_numbers`（`simple` / `of_total` / `none`）、`font_scale`（0.8–1.25 字号缩放）和 `abstract`（独立摘要区）。
+
+### 独立命令行（CLI）
+
+除了作为 DeepSeek Harness 插件，也可以直接在终端调用：
+
+```bash
+# 查看主题目录或按系列筛选
+npx pdf-atelier themes --collection work
+
+# 导出带 YAML Frontmatter 的可编辑样稿
+npx pdf-atelier starter kiln > tea-notes.md
+
+# 将 Markdown 渲染为精美 PDF
+npx pdf-atelier tea-notes.md -o tea-notes.pdf --page-size B5 --page-numbers of_total
+```
 
 ## 它做什么
 
 装上之后，你只要说「把这些做成 PDF」。模型会调用 `atelier_pdf`，写一份带扩展语法的 Markdown，插件负责其余全部：
 
-- **主题跟着内容走。** 插件读标题、简介和正文，在 31 套完整的设计方向里选一套。化学用试剂青配六元环分子纹样，数学用致敬 Byrne《几何原本》的三原色，古典文学用宣纸朱砂配竖排书名和印章，天文通篇深色配星轨，财报用墨绿配黄铜。
-- **每份文档都有自己的封面。** 封面和章节页的矢量插图由标题生成，同一份文档每次相同，不同文档各不相同。也可以传入自己的图片。
-- **版式是设计好的。** 真实页码的目录、章节页、带章名的页眉、分部页、自动编号的图表、不跨页的图注。中文排版按中文规矩来：中西文自动留白、全角引号、标点挤压。
-- **读得出问题。** 生成后插件把 PDF 读回来，自动收紧版式以消除只剩几行的尾页，并把「这一章连续 1500 字没有任何图」这样的评审意见返回给模型，让它改完再交付。
+- **主题跟着内容走。** 插件读标题、简介和正文，在 43 套完整的设计方向里选一套（含 6 套通篇暗色主题）。每套配色均经 OKLCH 与 WCAG 对比度校验。
+- **每份文档都有自己的封面。** 43 套程序化矢量插图由标题种子生成，同一份文档每次相同，不同文档各不相同。也可以传入自己的图片。
+- **内置 12 种数据图表与 3 类原生矢量图。** `chart` 支持柱状、堆叠、条形、折线（可选平滑曲线与参考线）、面积、环/饼、散点、雷达、热力矩阵、瀑布、棒棒糖和坡度图；`diagram` 无需外部引擎即可离线绘制流程图、甘特排期图和层次树图，全部自动沿用主题色且文字可选中复制。
+- **版式是设计好的。** 真实页码的目录、9 种章节扉页、带章名的页眉、分部页、自动编号的图表、不跨页的图注。中文排版按中文规矩来：中西文自动留白、全角引号、标点挤压。
+- **读得出问题。** 生成后插件把 PDF 读回来，自动收紧版式以消除只剩几行的尾页，检查表格/图表/公式横向溢出与未闭合指令，并把评审意见返回给模型。
 
 它还包含 [`@jaxzhou/dsh-mathmatic-symbol`](https://github.com/jaxzhou/dsh-mathmatic-symbol) 的全部功能（MIT 协议，作为依赖使用），工具改了名，所以两个插件同时开启也不会冲突。
 
@@ -68,7 +98,7 @@
 | 工具 | 做什么 |
 |---|---|
 | `atelier_pdf` | 扩展 Markdown → 完整设计好的 PDF |
-| `atelier_themes` | 按系列浏览、按内容推荐，按名称取样稿 |
+| `atelier_themes` | 按系列浏览、按内容推荐，按名称取 43 套可编辑样稿 |
 | `atelier_formula` | LaTeX → 不依赖字体的 SVG / PNG |
 | `atelier_figure` | 声明式几何图、函数图 → SVG / PNG |
 | `atelier_convert` | 公式、SVG 或图片文件 → 可嵌入的图片，并清洗外来 SVG |
@@ -76,7 +106,7 @@
 
 ## 正文语法
 
-普通 Markdown（含表格和代码高亮）之外，还可以用：
+普通 Markdown（含 GFM 表格、任务列表 `- [x]`、代码高亮、YAML Frontmatter、`==高亮==`、`[[kbd:Cmd+K]]`）之外，还可以用：
 
 ````markdown
 # 一级标题是一章，有专门的章节页
@@ -86,7 +116,11 @@
 ![图注会自动编号](photo.jpg "wide")
 
 ```chart
-{"type":"bar","x":["甲","乙"],"series":[{"name":"","values":[3,5]}],"caption":"图表的颜色来自主题"}
+{"type":"radar","x":["香气","厚度","回甘","耐泡","余韵"],"max":10,"series":[{"name":"初焙","values":[9,6.5,8,7.5,8]}],"caption":"12 种图表全部自动沿用主题色"}
+```
+
+```diagram
+{"type":"flow","direction":"LR","nodes":[{"id":"a","label":"接入","kind":"deep"},{"id":"b","label":"处理","kind":"accent"},{"id":"c","label":"归档","kind":"muted"}],"edges":[{"from":"a","to":"b","label":"校验"},{"from":"b","to":"c"}],"caption":"零依赖离线矢量流程图（还支持 gantt 与 tree）"}
 ```
 
 ```figure
@@ -99,16 +133,26 @@ Table: 紧贴表格前的这一行是表注。
 |---|---|
 | 甲 | 12.5 |
 
-:::key 三个结论
-读者必须记住的那件事。
+:::kv
+- 规格 | SAC305 无铅焊膏
+- 窗口 | 242 – 248 °C
 :::
 
-:::stats
-- 42% | 指标名 | 小字说明
+:::bars
+- 单元测试覆盖率 | 94% | 核心模块
+- 文档完成度 | 4.5/5 | 视觉复检通过
+:::
+
+:::proscons 优势 | 权衡
++ 完全离线、矢量清晰
+---
+- 依赖本机浏览器打印
 :::
 ````
 
-组件：`key`、`note`、`tip`、`warn`、`example`、`summary`、`theorem`、`definition`、`lemma`、`proof`、`lead`、`quote`、`stats`、`steps`、`timeline`、`glossary`、`cards`、`columns`、`compare`、`aside`、`part`、`pagebreak`。
+全部组件：
+- **提示与学术**：`key`、`note`、`tip`、`warn`、`example`、`summary`、`abstract`、`theorem`、`definition`、`lemma`、`corollary`、`proposition`、`remark`、`proof`（末尾自动附 `∎`）
+- **信息与结构**：`lead`、`quote`、`stats`、`steps`、`timeline`、`glossary`、`kv`、`checklist`、`bars`、`proscons`、`badges`、`flow`、`qa`、`cards`、`columns`、`compare`、`aside`、`part`、`pagebreak`
 
 ## 经典系列 · `classic`
 
@@ -137,13 +181,13 @@ Table: 紧贴表格前的这一行是表注。
 在 DeepSeek Harness 里打开「插件 → 添加插件」，填：
 
 ```
-github:FelixJiashengFu/dsh-pdf-atelier
+github:FelixJiashengFu/pdf-atelier
 ```
 
 也可以用命令行（桌面版的 profile 需要先完全退出应用）：
 
 ```bash
-dsh plugin --profile desktop add github:FelixJiashengFu/dsh-pdf-atelier
+dsh plugin --profile desktop add github:FelixJiashengFu/pdf-atelier
 ```
 
 需要本机有 Chrome、Edge 或 Chromium（Windows 自带 Edge）。如果装在特殊位置，在 profile 的 `cordis.patch.yml` 里配置：
@@ -159,7 +203,7 @@ dsh plugin --profile desktop add github:FelixJiashengFu/dsh-pdf-atelier
 
 - 打印要靠本机浏览器。找不到时工具会直接报错，不会悄悄降级成难看的 PDF。
 - 字体为可变字体，Chrome 把它们以 Type 3 形式嵌入 PDF。屏幕和打印效果都正常，文字可搜索、可复制，但 Acrobat 里小字号下的渲染比普通嵌入字体略虚。
-- 公式和 `atelier_figure` 的图是矢量轮廓，里面的文字不能选中。图表（`chart`）的文字可以选中。
+- 公式和 `atelier_figure` 的图是矢量轮廓，里面的文字不能选中。图表（`chart`）和流程图（`diagram`）的文字可以选中。
 - 不抓取远程图片，也不联网。图片要先存到工作区。
 - 主题选择靠关键词。主题冷门时会退回到按标题选定的通用方向，这时传 `theme` 更好。
 
@@ -172,7 +216,7 @@ npm run samples
 npm run gallery
 ```
 
-`npm run gallery` 用 Chrome 渲染 18 份样稿，再用 Poppler 的 `pdftoppm` 生成封面、内页和 `TEMPLATES.md`。也可以用 `npm run gallery -- mist silk` 只重绘指定主题。
+`npm run gallery` 用 Chrome 渲染 30 份图文样稿，再用 Poppler 的 `pdftoppm` 或 Python `pymupdf` 生成封面、内页和 `TEMPLATES.md`。也可以用 `npm run gallery -- monolith kiln` 只重绘指定主题。
 
 `npm run fonts` 从开发依赖里挑出主题用到的字体文件，重新生成 `assets/fonts`。
 

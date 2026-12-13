@@ -6,8 +6,8 @@ import test from 'node:test'
 import { getDocumentProxy } from 'unpdf'
 import { apply } from '../lib/index.js'
 import { BINDINGS, COVERS } from '../lib/bindings.js'
-import { STARTER_IDS, starter } from '../lib/starters.js'
-import { MOTIFS, THEMES, recommendTheme, themeId } from '../lib/themes.js'
+import { EDITION_IDS, STARTER_IDS, starter } from '../lib/starters.js'
+import { COLLECTIONS, MOTIFS, THEMES, recommendTheme, themeId } from '../lib/themes.js'
 
 const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'atelier-editions-')))
 test.after(() => fs.rmSync(root, { recursive: true, force: true }))
@@ -26,44 +26,50 @@ test('every font URL is packaged, including quoted WenKai subsets', () => {
 
 test('the catalogue, tool schema, recommendations and starters stay in sync', async () => {
   const all = (await browse({})).themes
-  assert.equal(all.length, 31)
-  assert.equal(STARTER_IDS.length, 18)
-  assert.equal(MOTIFS.length, 31)
+  assert.equal(all.length, 43)
+  assert.equal(EDITION_IDS.length, 30)
+  assert.equal(STARTER_IDS.length, 43)
+  assert.equal(MOTIFS.length, 43)
+  assert.deepEqual(COLLECTIONS, ['classic', 'study', 'arts', 'nature', 'work', 'life'])
   assert.deepEqual(tools.get('atelier_pdf').parameters.properties.cover_layout.enum, COVERS)
   assert.equal((await browse({ collection: 'classic' })).themes.length, 13)
+  for (const col of ['study', 'arts', 'nature', 'work', 'life']) {
+    assert.equal((await browse({ collection: col })).themes.length, 6, col)
+  }
   for (const t of all) {
     assert.equal(themeId(t.name), t.id)
     assert.equal(themeId(t.english), t.id)
     assert.ok(t.covers.every(layout => COVERS.includes(layout)))
     const detail = await browse({ theme: t.name })
-    if (t.collection === 'classic') {
-      assert.equal(detail.starter, null)
-      continue
-    }
+    assert.ok(detail.starter, `starter missing for ${t.id}`)
     assert.equal(detail.starter.theme, t.id)
-    assert.ok(detail.starter.body.startsWith('# '))
-    assert.equal(recommendTheme({ title: THEMES[t.id].keys[0] })[0].theme, t.id)
+    assert.ok(detail.starter.body.startsWith('# '), t.id)
     const view = tools.get('atelier_themes').output.render({}, detail)[0].text
-    assert.ok(view.includes(detail.starter.title))
+    assert.ok(view.includes(detail.starter.title), t.id)
+    if (t.collection !== 'classic') {
+      assert.equal(recommendTheme({ title: THEMES[t.id].keys[0] })[0].theme, t.id)
+    }
   }
   assert.equal((await browse({ brief: '湿地观鸟记录', collection: 'nature' })).recommended, 'reed')
   assert.equal((await browse({ brief: '核磁共振谱图', collection: 'study' })).recommended, 'spectrum')
+  assert.equal((await browse({ brief: '安全审计与性能压测', collection: 'work' })).recommended, 'telemetry')
+  assert.equal((await browse({ brief: '岩茶品鉴与咖啡杯测', collection: 'life' })).recommended, 'kiln')
   await assert.rejects(browse({ theme: 'constructor' }), /unknown theme/)
   await assert.rejects(browse({ theme: 'mist', collection: 'study' }), /No theme/)
 })
 
-test('all new bindings print on Letter with long bilingual titles, captions and artwork', async () => {
+test('all 10 bindings print on Letter with long bilingual titles, captions and artwork', async () => {
   const rendered = new Set()
   const title = '从原始观测到可复现的分析结果 · An illustrated notebook for the autumn seminar'
-  for (const id of ['spectrum', 'crystal', 'folio', 'mist', 'silk', 'sonata']) {
+  for (const id of ['spectrum', 'crystal', 'folio', 'mist', 'silk', 'sonata', 'monolith', 'meridian', 'foundry', 'modula']) {
     const { starter: sample } = await browse({ theme: id })
     const report = await render({ ...sample, theme: THEMES[id].zh, title, author: 'Atelier', date: 'Autumn', page_size: 'Letter', keep_html: true })
-    assert.deepEqual(report.warnings, [])
+    assert.deepEqual(report.warnings, [], id)
     assert.equal(report.theme, id)
     assert.equal(report.cover_layout, THEMES[id].covers[0])
     rendered.add(report.cover_layout)
     const html = fs.readFileSync(report.html_path, 'utf8')
-    assert.ok(html.includes('class="opener-' + THEMES[id].chapter + '"'))
+    assert.ok(html.includes('class="opener-' + THEMES[id].chapter + '"'), id)
     const doc = await getDocumentProxy(new Uint8Array(fs.readFileSync(report.host_path)), { verbosity: 0 })
     try {
       for (const n of [1, 2]) {

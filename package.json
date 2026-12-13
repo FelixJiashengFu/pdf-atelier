@@ -1,9 +1,12 @@
 {
   "name": "dsh-pdf-atelier",
-  "version": "0.2.0",
-  "description": "PDF atelier for DeepSeek Harness: turn Markdown into a beautifully art-directed PDF whose palette, typography, cover art and page layout follow the document's subject, with font-free LaTeX, geometry and function figures, charts and image conversion built in.",
+  "version": "0.3.0",
+  "description": "PDF atelier for DeepSeek Harness & CLI: turn Markdown into a beautifully art-directed PDF with 43 themes, 14 cover layouts, 12 chart types, native SVG flow/Gantt/tree diagrams, font-free LaTeX and rich layout components.",
   "type": "module",
   "main": "lib/index.js",
+  "bin": {
+    "pdf-atelier": "./bin/pdf-atelier.mjs"
+  },
   "exports": {
     ".": "./lib/index.js",
     "./package.json": "./package.json",
@@ -11,6 +14,7 @@
     "./icon": "./icon.svg"
   },
   "files": [
+    "bin/",
     "lib/",
     "assets/",
     "locale/*.json",
@@ -33,11 +37,11 @@
   "author": "Jiasheng Fu",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/FelixJiashengFu/dsh-pdf-atelier.git"
+    "url": "git+https://github.com/FelixJiashengFu/pdf-atelier.git"
   },
-  "homepage": "https://github.com/FelixJiashengFu/dsh-pdf-atelier#readme",
+  "homepage": "https://github.com/FelixJiashengFu/pdf-atelier#readme",
   "bugs": {
-    "url": "https://github.com/FelixJiashengFu/dsh-pdf-atelier/issues"
+    "url": "https://github.com/FelixJiashengFu/pdf-atelier/issues"
   },
   "engines": {
     "node": ">=22.19.0"

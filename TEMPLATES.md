@@ -493,3 +493,331 @@
 ```
 
 </details>
+
+## 商业与工程
+
+### monolith
+
+**黑曜简报 · Obsidian Deck**　深石墨石碑与暖金切面，适合高层战略、发布简报与架构白皮书。
+
+![黑曜简报封面](media/editions/monolith-1.jpg) | ![黑曜简报内页](media/editions/monolith-2.jpg)
+--- | ---
+封面 `frame` · 纹样 `slabs` | 章节 `plaque`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "monolith",
+  "path": "samples/monolith.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "架构演进简报",
+  "subtitle": "从单体服务到低延迟事件总线",
+  "kicker": "Architecture   /   Q4 Review",
+  "body": "# 核心取舍\n\n过去两个季度，写入峰值增长了三倍。与其急于拆分十余个微服务，团队先把最热的三条链路隔离为独立的无状态工作池。\n\n:::stats\n- 38 ms | P99 尾延迟 | 下降 61%\n- 99.97% | 月度可用性\n- 3 | 核心隔离链路\n:::\n\n## 流量路径\n\n~~~diagram\n{\"type\":\"flow\",\"direction\":\"LR\",\"caption\":\"隔离后的核心写入链路示意图。\",\"nodes\":[{\"id\":\"gw\",\"label\":\"接入网关\",\"sub\":\"限流与鉴权\",\"kind\":\"deep\"},{\"id\":\"bus\",\"label\":\"事件总线\",\"sub\":\"分区有序队列\",\"kind\":\"accent\"},{\"id\":\"pool\",\"label\":\"热路径工作池\",\"sub\":\"独立扩缩容\"},{\"id\":\"cold\",\"label\":\"归档写入\",\"sub\":\"异步批处理\",\"kind\":\"muted\"}],\"edges\":[{\"from\":\"gw\",\"to\":\"bus\",\"label\":\"校验通过\"},{\"from\":\"bus\",\"to\":\"pool\",\"label\":\"热键\"},{\"from\":\"bus\",\"to\":\"cold\",\"label\":\"冷键\",\"dashed\":true}]}\n~~~\n\n:::key 决策边界\n在日均写入突破五亿条之前，不引入跨区分布式事务；优先通过幂等键与补偿任务消化抖动。\n:::",
+  "author": "PDF Atelier",
+  "org": "黑曜简报   /   monolith"
+}
+```
+
+</details>
+
+### meridian
+
+**经纬年报 · Meridian**　象牙纸、普鲁士蓝与朱红经纬线，适合宏观研报、政策白皮书与咨询专刊。
+
+![经纬年报封面](media/editions/meridian-1.jpg) | ![经纬年报内页](media/editions/meridian-2.jpg)
+--- | ---
+封面 `ribbon` · 纹样 `meridians` | 章节 `index`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "meridian",
+  "path": "samples/meridian.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "制造与能源转型",
+  "subtitle": "四个区域的资本开支与电网节奏",
+  "kicker": "Global Outlook   /   No. 12",
+  "body": "# 投资重心转向并网能力\n\n发电侧组件价格回落之后，真正决定新增装机落地的瓶颈，已经从制造产能转向变电与跨区输送。\n\n## 区域配比变化\n\n~~~chart\n{\"type\":\"slope\",\"x\":[\"2023\",\"2026\"],\"unit\":\"%\",\"caption\":\"示例数据：电网与储能占新增能源资本开支的比重。\",\"height\":205,\"series\":[{\"name\":\"东亚\",\"values\":[34,49]},{\"name\":\"欧洲\",\"values\":[41,54]},{\"name\":\"北美\",\"values\":[29,44]}]}\n~~~\n\n## 关键观察\n\n:::proscons 驱动因素 | 约束条件\n+ 峰谷价差扩大提升独立储能回报\n+ 柔性直流工程缩短跨区审批周期\n---\n- 高压变压器交付周期仍在 18 个月以上\n- 分布式并网对配网调度提出更高要求\n:::\n\n:::note 口径说明\n以上数字仅作宏观研报排版示例，实际交付时请替换为经过复核的统计口径。\n:::",
+  "author": "PDF Atelier",
+  "org": "经纬年报   /   meridian"
+}
+```
+
+</details>
+
+### foundry
+
+**铸工手册 · Foundry**　工业灰卡纸与铁锈橙，适合硬件规格书、SOP 与工程运行手册。
+
+![铸工手册封面](media/editions/foundry-1.jpg) | ![铸工手册内页](media/editions/foundry-2.jpg)
+--- | ---
+封面 `banderole` · 纹样 `caliper` | 章节 `tag`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "foundry",
+  "path": "samples/foundry.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "回流焊工艺规程",
+  "subtitle": "无铅焊膏炉温曲线与首件核验",
+  "kicker": "SOP-042   /   Rev 3.1",
+  "body": "# 炉温窗口与首件放行\n\n换线或停机超过四小时后，必须使用测温板实测空载与满载曲线，确认峰值温度与液相线以上时间同时落入工艺窗。\n\n:::kv\n- 适用焊膏 | SAC305 无铅 4 号粉\n- 峰值温度 | 242 – 248 °C\n- 液相以上时间 | 55 – 75 s\n- 氮气氧含量 | ≤ 800 ppm\n:::\n\n## 开机核查表\n\n:::checklist\n- [x] 校验炉腔 8 温区热电偶零点偏差 | 偏差需在 ±1.5 °C 内\n- [x] 检查钢网张力与刮刀压力 | 四角张力不低于 38 N/cm\n- [ ] 首件 X-Ray 抽检 BGA 空洞率 | 单个焊球空洞面积不超过 20%\n- [ ] 将曲线编号归档至当日批次单 | 班组长双签生效\n:::\n\n:::warn 异常停机\n若实测峰值超过 252 °C，立即锁定传送链速并复核底部热风频率，禁止直接调低单区设定值强行投产。\n:::",
+  "author": "PDF Atelier",
+  "org": "铸工手册   /   foundry"
+}
+```
+
+</details>
+
+### verdict
+
+**律笺 · Counsel**　棉白纸、酒红列柱与严肃衬线，适合法律意见书、合规章程与治理提案。
+
+![律笺封面](media/editions/verdict-1.jpg) | ![律笺内页](media/editions/verdict-2.jpg)
+--- | ---
+封面 `bookplate` · 纹样 `portico` | 章节 `rule`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "verdict",
+  "path": "samples/verdict.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "数据托管合规备忘",
+  "subtitle": "跨境备份与访问审计条款审阅",
+  "kicker": "Counsel   /   Memo 09",
+  "body": "# 审阅结论概述\n\n本备忘录就拟议托管协议中的数据驻留、子处理方通知期以及审计留痕三项核心义务出具修改建议，供签约前谈判使用。\n\n:::abstract 核心建议\n建议将“合理商业努力”替换为可量化的 72 小时通知窗口，并明确备份快照与生产库适用同一地域约束，避免跨境副本落入例外条款。\n:::\n\n## 核心条款修订对照\n\n表：关键条款风险评级与拟议文本要点。\n\n| 条款 | 现行表述 | 修订建议 | 优先级 |\n|---|---|---|---:|\n| §4.2 驻留 | 主库位于指定区域 | 明确涵盖日志与冷备快照 | 高 |\n| §6.1 转委托 | 变更后事后告知 | 至少提前 30 日书面通知 | 高 |\n| §8.4 审计 | 每年一次摘要报告 | 保留安全事件后专项核查权 | 中 |\n\n:::note 保留意见\n本页为法律意见书版式演示，不构成针对任何具体司法辖区的正式法律建议。\n:::",
+  "author": "PDF Atelier",
+  "org": "律笺   /   verdict"
+}
+```
+
+</details>
+
+### modula
+
+**模数网格 · Modula**　瑞士国际主义网格、克莱因蓝与朱红块面，适合设计规范、品牌手册与产品 PRD。
+
+![模数网格封面](media/editions/modula-1.jpg) | ![模数网格内页](media/editions/modula-2.jpg)
+--- | ---
+封面 `corner` · 纹样 `swissgrid` | 章节 `margin`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "modula",
+  "path": "samples/modula.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "排版与色彩规范",
+  "subtitle": "多端界面的基础字阶与间距体系",
+  "kicker": "Design System   /   v2.4",
+  "body": "# 节奏先于装饰\n\n所有页面共用一套 4 pt 基础网格。只有当正文行距、卡片内边距与栅格槽宽保持整数倍关系时，复杂界面才显得克制。\n\n:::badges\n4pt Grid · OKLCH Tokens · WCAG AA · Modular Scale · Responsive\n:::\n\n## 组件完成度\n\n:::bars\n- 基础色彩与对比度令牌 | 100% | 已覆盖亮暗双主题\n- 表单与校验状态 | 85% | 剩日期区间控件\n- 数据表格与排序 | 72% | 待补齐固定列\n- 图表与空状态 | 60% | 与打印样式对齐中\n:::\n\n## 三条不可违背的准则\n\n:::steps\n- 对比度兜底 | 正文文本与底色对比度不低于 7:1，辅助标签不低于 4.5:1。\n- 语义分离 | 令牌名称描述用途而非色相，便于品牌换肤。\n- 留白守恒 | 卡片内信息变多时，优先删减冗余徽章，不压缩内边距。\n:::",
+  "author": "PDF Atelier",
+  "org": "模数网格   /   modula"
+}
+```
+
+</details>
+
+### telemetry
+
+**遥测 · Telemetry**　暗夜雷达屏、荧光薄荷与琥珀信标，适合安全审计、系统可观测性与机器人评测。
+
+![遥测封面](media/editions/telemetry-1.jpg) | ![遥测内页](media/editions/telemetry-2.jpg)
+--- | ---
+封面 `horizon` · 纹样 `radar` | 章节 `tag`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "telemetry",
+  "path": "samples/telemetry.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "推理集群可观测性",
+  "subtitle": "多节点缓存命中与尾延迟排查",
+  "kicker": "Telemetry   /   Run 19",
+  "body": "# 异常抖动从哪一层开始\n\n周二晚间批处理窗口内，首字延迟在 12 分钟内抬升了 2.4 倍。分层采样显示网络与分词耗时稳定，瓶颈集中在 KV 缓存逐出。\n\n## 延迟归因分解\n\n~~~chart\n{\"type\":\"waterfall\",\"x\":[\"基线\",\"排队\",\"预填充\",\"缓存回源\",\"合并优化\",\"实测\"],\"values\":[42,18,26,34,-22,98],\"totals\":[0,5],\"unit\":\"ms\",\"caption\":\"示例数据：单次请求端到端延迟拆解。\",\"height\":205}\n~~~\n\n## 排查流水线\n\n:::flow\n- 指标告警 | P99 连续 3 分钟越线\n- 链路采样 | 定位缓存未命中飙升\n- 参数回滚 | 扩大热前缀常驻配额\n- 回归验证 | 延迟回落至 50 ms\n:::\n\n:::key 后续动作\n为长上下文批次启用独立前缀哈希路由，避免与短对话请求争抢同一块显存池。\n:::",
+  "author": "PDF Atelier",
+  "org": "遥测   /   telemetry"
+}
+```
+
+</details>
+
+## 风物与生活
+
+### kiln
+
+**茶陶 · Kiln & Tea**　素坯青白纸、栗褐釉与茶青，适合茶志、咖啡风味卡、风物与料理笔记。
+
+![茶陶封面](media/editions/kiln-1.jpg) | ![茶陶内页](media/editions/kiln-2.jpg)
+--- | ---
+封面 `cameo` · 纹样 `vessel` | 章节 `lyric`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "kiln",
+  "path": "samples/kiln.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "秋焙岩茶手记",
+  "subtitle": "三道火功下的香气与汤感对照",
+  "kicker": "Tea Notes   /   秋字号",
+  "body": "# 第一泡只看水线\n\n盖碗温热后投入八克干茶，沸水沿碗壁缓注。掀盖时先不要急着闻底香，等热气散去两秒，焦糖与焙火后的果香才分出层次。\n\n## 感官轮廓\n\n~~~chart\n{\"type\":\"radar\",\"x\":[\"花果香\",\"焙火韵\",\"汤感厚度\",\"回甘\",\"耐泡度\"],\"max\":10,\"caption\":\"示例品鉴：轻火与中足火两款茶样风味对比。\",\"height\":210,\"series\":[{\"name\":\"轻火初焙\",\"values\":[9,5,6.5,8,7.5]},{\"name\":\"中足火复焙\",\"values\":[6.5,9,8.8,8.5,9.2]}]}\n~~~\n\n## 冲泡记录\n\n:::kv\n- 器皿 | 110 ml 白瓷盖碗\n- 水温 | 98 °C 沸水高冲\n- 投茶量 | 8.0 g · 干茶条索紧结\n- 最佳水段 | 第三至第五泡\n:::\n\n:::quote author=\"窑边小记\"\n好火功不是盖住山场，而是把锋利的青气收进绵长的回甘里。\n:::",
+  "author": "PDF Atelier",
+  "org": "茶陶   /   kiln"
+}
+```
+
+</details>
+
+### almanac
+
+**节气历 · Almanac**　暖报纸底、松柏绿与月相轮，适合节气手札、年度规划、复盘历与自然农事。
+
+![节气历封面](media/editions/almanac-1.jpg) | ![节气历内页](media/editions/almanac-2.jpg)
+--- | ---
+封面 `arch` · 纹样 `phases` | 章节 `specimen`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "almanac",
+  "path": "samples/almanac.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "白露至霜降",
+  "subtitle": "四十五日庭院物候与耕读记",
+  "kicker": "Almanac   /   秋三候",
+  "body": "# 露水落定之后\n\n白露后第三个清晨，檐下石阶第一次留住了一层细润的水汽。昼夜温差拉开到十度，院角的桂枝开始冒出米粒大小的浅黄花苞。\n\n## 节气排程\n\n~~~diagram\n{\"type\":\"gantt\",\"caption\":\"示例排程：秋分前后六周的庭院养护与记录节奏。\",\"unit\":\"周\",\"items\":[{\"label\":\"秋播香草育苗\",\"start\":1,\"end\":2.8,\"group\":\"园艺\",\"progress\":1},{\"label\":\"桂花初采与阴干\",\"start\":2.2,\"end\":4.2,\"group\":\"物候\",\"progress\":0.65},{\"label\":\"霜前移盆入室\",\"start\":4.5,\"end\":6,\"group\":\"园艺\",\"progress\":0.2},{\"label\":\"秋分夜测影\",\"start\":3,\"end\":3,\"milestone\":true,\"group\":\"观测\"}]}\n~~~\n\n## 三候摘录\n\n:::timeline\n- 白露 | 鸿雁来 | 傍晚风向转北，晾晒的竹筛比夏末干得更快。\n- 秋分 | 雷始收声 | 正午日影刚好落在走廊第二块青砖的边缘。\n- 寒露 | 菊有黄华 | 晚饭后需要披一件薄毛衣，室内开始点起暖灯。\n:::",
+  "author": "PDF Atelier",
+  "org": "节气历   /   almanac"
+}
+```
+
+</details>
+
+### citrus
+
+**柑橘手账 · Citrus Press**　日光暖纸、血橙与橄榄绿，适合食谱菜单、工作坊指南与城市漫游志。
+
+![柑橘手账封面](media/editions/citrus-1.jpg) | ![柑橘手账内页](media/editions/citrus-2.jpg)
+--- | ---
+封面 `window` · 纹样 `citrus` | 章节 `plaque`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "citrus",
+  "path": "samples/citrus.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "冬日柑橘餐桌",
+  "subtitle": "三道用血橙与迷迭香点亮的菜",
+  "kicker": "Kitchen Notes   /   No. 07",
+  "body": "# 用果皮代替多余的糖\n\n把血橙最外层的橙红果皮轻轻刨下，避开苦涩的白瓤。哪怕只是拌进温热的橄榄油里，整盘烤根茎蔬菜也会立刻明亮起来。\n\n:::kv\n- 准备时间 | 20 分钟\n- 烘烤时长 | 35 分钟 · 200 °C\n- 份量 | 4 人共享\n- 关键风味 | 血橙皮 · 迷迭香 · 海盐\n:::\n\n## 厨房步骤\n\n:::steps\n- 切片腌渍 | 胡萝卜与茴香头切厚片，拌入橄榄油、蒜瓣和一半橙汁。\n- 高温烤焦边 | 铺平进预热好的烤盘，中层烤至边缘微焦、中心软糯。\n- 离火提香 | 趁热撒入新鲜血橙果肉、烤核桃碎与刨好的橙皮屑。\n:::\n\n:::tip 提前备菜\n烤盘蔬菜可提前两小时烤好回温；血橙瓣与香草务必在上桌前三分钟再拌入，保留爽脆的酸甜对比。\n:::",
+  "author": "PDF Atelier",
+  "org": "柑橘手账   /   citrus"
+}
+```
+
+</details>
+
+### washi
+
+**和纸樱墨 · Washi**　樱染和纸、黛蓝青海波与绯樱，适合东亚游记、工艺随笔与文化特辑。
+
+![和纸樱墨封面](media/editions/washi-1.jpg) | ![和纸樱墨内页](media/editions/washi-2.jpg)
+--- | ---
+封面 `bookplate` · 纹样 `seigaiha` | 章节 `lyric`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "washi",
+  "path": "samples/washi.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "鸭川雨后抄",
+  "subtitle": "走过四座桥与三间旧纸铺",
+  "kicker": "Kyoto Notes   /   春行",
+  "body": "# 细雨里的格子窗\n\n清晨七点的木屋町几乎听不见车声。屋檐滴下来的雨水沿着石槽流进窄渠，旧纸铺刚推开木门，窗台里透出一股淡而暖的楮皮香气。\n\n:::quote author=\"旅途小笺\"\n真正让人放慢脚步的不是风景名胜，而是转角处刚好亮起的一盏纸灯。\n:::\n\n## 纸样随记\n\n:::glossary\n- 美浓和纸 | 纤维细长均匀，对着窗光能看见细腻的帘纹。\n- 染樱笺 | 以天然茜草轻染，干后呈淡淡的胭脂色。\n- 云龙纸 | 纸面浮着白色的长纤维，最适合做书签与扉页。\n:::\n\n## 店主问答\n\n:::qa\n- 问 | 这种薄纸可以直接用钢笔书写吗？\n- 答 | 若经过轻度施胶就不会晕墨，建议先用细尖在边角试写两笔。\n- 问 | 带回潮湿地区如何保存？\n- 答 | 平放夹在厚书里，远离阳光直射，纸色能保持很多年。\n:::",
+  "author": "PDF Atelier",
+  "org": "和纸樱墨   /   washi"
+}
+```
+
+</details>
+
+### vinyl
+
+**黑胶夜话 · Vinyl Sleeve**　深焙黑胶封套与橘金纹路，适合专辑导聆、播客笔记、乐评与文化志。
+
+![黑胶夜话封面](media/editions/vinyl-1.jpg) | ![黑胶夜话内页](media/editions/vinyl-2.jpg)
+--- | ---
+封面 `frame` · 纹样 `grooves` | 章节 `margin`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "vinyl",
+  "path": "samples/vinyl.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "午夜蓝调专号",
+  "subtitle": "四张适合雨夜独听的室内爵士",
+  "kicker": "Liner Notes   /   Side B",
+  "body": "# 唱针落下的前五秒\n\n在第一声贝斯响起之前，黑胶槽纹里有一小段极轻微的底噪。正是这五秒钟的空白，把房间从白天的杂讯里轻轻切了出去。\n\n## 专辑评分矩阵\n\n~~~chart\n{\"type\":\"heatmap\",\"x\":[\"录音质感\",\"编曲\",\"即兴\",\"氛围\"],\"y\":[\"Blue Hour\",\"Quiet Room\",\"Late Train\",\"Harbor\"],\"caption\":\"示例评分（10 分制）：四张精选唱片的听感分布。\",\"height\":185,\"values\":[[9.4,8.8,9.1,9.6],[8.9,9.2,8.4,9.5],[9.0,8.5,9.5,8.7],[8.6,9.0,8.8,9.3]]}\n~~~\n\n## 导聆札记\n\n:::cards\n### Side A · 序曲\n前两首以钢琴三重奏开场，弱音踏板让高频显得柔软而不刺耳。\n### Side B · 夜航\n第三轨加入弱音小号，留白极多，适合在夜深后小音量循环。\n:::",
+  "author": "PDF Atelier",
+  "org": "黑胶夜话   /   vinyl"
+}
+```
+
+</details>
+
+### timber
+
+**木作志 · Joinery**　桦木原纸、胡桃棕与榫卯轴测，适合室内设计、家具目录与空间选材册。
+
+![木作志封面](media/editions/timber-1.jpg) | ![木作志内页](media/editions/timber-2.jpg)
+--- | ---
+封面 `spine` · 纹样 `joinery` | 章节 `tag`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "timber",
+  "path": "samples/timber.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "榫卯与选材手册",
+  "subtitle": "白橡、胡桃与樱桃木的室内配比",
+  "kicker": "Joinery   /   Material 03",
+  "body": "# 先听木头的收缩方向\n\n实木家具真正考验匠人的地方不在表面涂装，而在看不见的接缝里：顺纹与横纹交接时，必须为季节湿度变化留出呼吸的余量。\n\n## 常用材性对照\n\n~~~chart\n{\"type\":\"lollipop\",\"x\":[\"黑胡桃\",\"白橡木\",\"北美樱桃\",\"白蜡木\",\"榉木\"],\"values\":[1010,1360,950,1320,1300],\"unit\":\" lbf\",\"highlight\":\"max\",\"caption\":\"示例数据：五种常见家具用材的 Janka 硬度参考。\",\"height\":200}\n~~~\n\n## 空间搭配建议\n\n:::compare\n#### 浅色空间 · 白橡与白蜡\n适合采光克制的北向房间，搭配亚麻织物与微水泥地面，放大视觉尺度。\n---\n#### 沉静书房 · 胡桃与樱桃\n随光照氧化后色泽渐深，配黄铜五金与暖灰墙面，最耐长久使用。\n:::\n\n:::note 含水率提示\n北方供暖季室内湿度常低于 30%，大尺寸桌面宜采用燕尾穿带结构抑制翘曲。\n:::",
+  "author": "PDF Atelier",
+  "org": "木作志   /   timber"
+}
+```
+
+</details>
