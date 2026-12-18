@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { contrast } from '../lib/color.js'
-import { MOTIFS, THEMES, buildPalette, recommendTheme } from '../lib/themes.js'
+import { CHAPTER_STYLES, FONT_PRESETS, MOTIFS, THEMES, buildPalette, recommendTheme } from '../lib/themes.js'
 import { motifSvg } from '../lib/motifs.js'
-import { renderChart } from '../lib/charts.js'
-import { renderDiagram } from '../lib/diagrams.js'
+import { CHART_TYPES, renderChart } from '../lib/charts.js'
+import { DIAGRAM_TYPES, renderDiagram } from '../lib/diagrams.js'
 
 test('no theme is black on white, and all text meets contrast', () => {
   for (const id of Object.keys(THEMES)) {
@@ -26,6 +26,15 @@ test('a bad override is corrected rather than shipped unreadable', () => {
   assert.ok(contrast(t.accentText, t.paper) >= 4.5)
   assert.throws(() => buildPalette('moss', { accent: 'red' }), /hex colour/)
   assert.throws(() => buildPalette('nope'), /unknown theme/)
+  const custom = buildPalette('brand-acme', {}, 2, {
+    customThemes: { 'brand-acme': { extends: 'ledger', accent: '#f5f2e6', zh: '品牌主题' } },
+    fontPreset: 'modern',
+    chapterStyle: 'plaque',
+  })
+  assert.ok(contrast(custom.accentText, custom.paper) >= 4.5)
+  assert.equal(custom.chapter, 'plaque')
+  assert.deepEqual(custom.body, FONT_PRESETS.modern.body)
+  assert.equal(CHAPTER_STYLES.length, 9)
 })
 
 test('the subject picks the art direction', () => {
@@ -77,6 +86,12 @@ test('every chart type renders and bad data is refused', () => {
   assert.ok(!/NaN/.test(renderChart({ type: 'waterfall', x: ['Start', 'Up', 'Down', 'End'], values: [10, 5, -3, 12], totals: [0, 3] }, t)))
   assert.ok(!/NaN/.test(renderChart({ type: 'lollipop', x: ['A', 'B', 'C'], values: [12, 28, 19], highlight: 'max', unit: 'ms' }, t)))
   assert.ok(!/NaN/.test(renderChart({ type: 'slope', x: ['2024', '2026'], series: [{ name: 'A', values: [20, 45] }, { name: 'B', values: [35, 44] }] }, t)))
+  assert.ok(!/NaN|undefined/.test(renderChart({ type: 'combo', x: ['Q1', 'Q2', 'Q3'], series: [{ name: 'Rev', type: 'bar', values: [10, 14, 19] }, { name: 'Margin', type: 'line', axis: 'right', values: [22, 25, 29] }], unit: 'M', unit2: '%' }, t)))
+  assert.ok(!/NaN|undefined/.test(renderChart({ type: 'gauge', value: 78, min: 0, max: 100, target: 85, label: 'SLA', unit: '%', zones: [{ to: 60, kind: 'muted' }, { to: 85, kind: 'accent2' }, { to: 100, kind: 'accent' }] }, t)))
+  assert.ok(!/NaN|undefined/.test(renderChart({ type: 'bullet', items: [{ label: 'Latency', value: 42, target: 50, max: 80, ranges: [30, 55, 80], unit: 'ms' }, { label: 'Throughput', value: 91, target: 85, max: 100, unit: '%' }] }, t)))
+  assert.ok(!/NaN|undefined/.test(renderChart({ type: 'bubble', points: [{ x: 10, y: 20, r: 8, label: 'Alpha' }, { x: 25, y: 38, r: 16, label: 'Beta' }, { x: 40, y: 15, r: 12, label: 'Gamma' }], x_label: 'Effort', y_label: 'Impact' }, t)))
+  assert.ok(!/NaN|undefined/.test(renderChart({ type: 'funnel', stages: [{ label: 'Visit', value: 10000 }, { label: 'Signup', value: 2400 }, { label: 'Active', value: 920 }, { label: 'Paid', value: 210 }] }, t)))
+  assert.equal(CHART_TYPES.length, 18)
   assert.throws(() => renderChart({ type: 'bar', series: [{ values: ['a'] }] }, t), /numeric/)
   assert.throws(() => renderChart({ type: 'heatmap', values: [] }, t), /2D/)
   assert.throws(() => renderChart({ type: 'pie3d', series }, t), /unknown chart type/)
@@ -99,7 +114,16 @@ test('every diagram type renders and bad specs are refused', () => {
   assert.ok(!/NaN|undefined/.test(treeTB))
   const treeFlat = renderDiagram({ type: 'hierarchy', direction: 'LR', nodes: [{ id: 'r', label: 'Root' }, { id: 'c1', parent: 'r', label: 'Child' }] }, t)
   assert.ok(!/NaN|undefined/.test(treeFlat))
+  const seq = renderDiagram({ type: 'sequence', actors: [{ id: 'u', label: 'Client' }, { id: 'g', label: 'Gateway' }, { id: 'd', label: 'DB' }], messages: [{ from: 'u', to: 'g', label: 'POST /render' }, { from: 'g', to: 'd', label: 'query' }, { from: 'd', to: 'g', label: 'rows', dashed: true }, { from: 'g', to: 'u', label: '200 OK', dashed: true }] }, t)
+  assert.ok(seq.startsWith('<svg class="diagram"') && !/NaN|undefined/.test(seq))
+  const mind = renderDiagram({ type: 'mindmap', root: { label: 'PDF Atelier', children: [{ label: 'Themes', children: [{ label: '47 built-in' }, { label: 'Custom' }] }, { label: 'Charts', children: [{ label: '18 types' }] }, { label: 'Diagrams' }] } }, t)
+  assert.ok(mind.startsWith('<svg class="diagram"') && !/NaN|undefined/.test(mind))
+  const quad = renderDiagram({ type: 'quadrant', x_axis: ['Low Effort', 'High Effort'], y_axis: ['Low Impact', 'High Impact'], quadrants: ['Quick Wins', 'Major Bets', 'Fill-ins', 'Reconsider'], items: [{ label: 'CLI Watch', x: 0.2, y: 0.85 }, { label: 'Themes', x: 0.75, y: 0.9 }] }, t)
+  assert.ok(quad.startsWith('<svg class="diagram"') && !/NaN|undefined/.test(quad))
+  const layers = renderDiagram({ type: 'layers', layers: [{ label: 'Presentation', kind: 'deep', items: ['CLI', 'MCP Tools'] }, { label: 'Layout Engine', kind: 'accent', items: ['Markdown', 'CSS', 'SVG'] }, { label: 'Output', kind: 'muted', items: ['HTML', 'PDF'] }] }, t)
+  assert.ok(layers.startsWith('<svg class="diagram"') && !/NaN|undefined/.test(layers))
+  assert.equal(DIAGRAM_TYPES.length, 9)
   assert.throws(() => renderDiagram({ type: 'flow', nodes: [] }, t), /non-empty/)
   assert.throws(() => renderDiagram({ type: 'gantt', items: [] }, t), /non-empty/)
-  assert.throws(() => renderDiagram({ type: 'sequence' }, t), /unknown diagram type/)
+  assert.throws(() => renderDiagram({ type: 'unknown3d' }, t), /unknown diagram type/)
 })

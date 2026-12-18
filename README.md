@@ -1,8 +1,8 @@
 # PDF 工坊 · PDF Atelier
 
-[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的 Markdown 排版插件与独立 CLI。用同一份正文，可以排成带扉页的研究报告、藏书风格的长文、暗色战略简报，也可以做成一页讲义或手账。
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的 Markdown 排版插件与独立 CLI。用同一份正文，可以排成带扉页的研究报告、藏书风格的长文、16:9 演示幻灯片、双栏学术论文、个人简历、正式信函，也可以做成一页讲义或手账。
 
-**43 套主题　·　14 种封面构图　·　9 种章节标题　·　12 种图表与原生流程图　·　[30 份图文模板册](TEMPLATES.md)（43 套全部内置样稿）**
+**47 套主题（7 大系列）　·　8 种文档形态　·　14 种封面构图　·　18 种数据图表　·　7 类原生矢量图　·　项目级配置与自定义品牌主题**
 
 | [光谱蓝](TEMPLATES.md#spectrum) | [黑曜简报](TEMPLATES.md#monolith) | [经纬年报](TEMPLATES.md#meridian) |
 | --- | --- | --- |
@@ -37,11 +37,13 @@
 | 05 | [松绿黑板 · chalk](TEMPLATES.md#chalk) | [白墙画廊 · gallery](TEMPLATES.md#gallery) | [极光 · aurora](TEMPLATES.md#aurora) | [模数网格 · modula](TEMPLATES.md#modula) | [黑胶夜话 · vinyl](TEMPLATES.md#vinyl) |
 | 06 | [羊皮纸札 · vellum](TEMPLATES.md#vellum) | [蔷薇笺 · rose](TEMPLATES.md#rose) | [芦汀 · reed](TEMPLATES.md#reed) | [遥测 · telemetry](TEMPLATES.md#telemetry) | [木作志 · timber](TEMPLATES.md#timber) |
 
+新增 **演示与公文 · `present`** 系列（4 套主题）：`slate`（石板演示 · 16:9 幻灯片）、`atelier`（工坊提案 · 品牌策划）、`ivory`（象牙履历 · 简历）、`manuscript`（笺牍 · 正式信函）。
+
 ### 工具调用
 
-- 给 `atelier_themes` 传 `{"collection":"work","brief":"安全审计报告"}`，只看商业与工程系列并按内容排序。可选系列：`classic`、`study`、`arts`、`nature`、`work`、`life`。
-- 传 `{"theme":"黑曜简报"}` 查看选定主题。**全部 43 套主题**均返回可直接传给 `atelier_pdf` 的 `starter` 对象。请替换示例内容和输出路径。
-- `atelier_pdf` 接受中文名、英文名或 ID，并原生支持 Markdown 顶部 **YAML Frontmatter**（`title`、`theme`、`page_size`、`watermark` 等，显式工具参数优先级高于 Frontmatter）。
+- 给 `atelier_themes` 传 `{"collection":"work","brief":"安全审计报告"}`，只看商业与工程系列并按内容排序。可选系列：`classic`、`study`、`arts`、`nature`、`work`、`life`、`present`。
+- 传 `{"theme":"黑曜简报"}` 查看选定主题。**全部 47 套主题**均返回可直接传给 `atelier_pdf` 的 `starter` 对象。请替换示例内容和输出路径。
+- `atelier_pdf` 接受中文名、英文名或 ID，支持项目级 `atelier.config.json`（含自定义品牌主题 `themes` 与默认参数）与 Markdown 顶部 **YAML Frontmatter**（优先级：显式参数 > Frontmatter > 项目配置）。
 
 ```json
 {
@@ -64,31 +66,38 @@
 - 藏书构图：`horizon`（横向全幅）、`spine`（侧栏书脊）、`cameo`（圆形藏书纹）、`window`（方窗）、`arch`（拱门）、`bookplate`（双线书框）
 - 出版构图：`frame`（画廊内框）、`ribbon`（顶带横幅）、`banderole`（满版书腰）、`corner`（瑞士角标网格）
 
-支持 5 种纸张尺寸：`A4`、`Letter`、`B5`、`A5`、`A4-landscape`，以及 `watermark`（内页斜向水印）、`footer_note`（左下角自定义页脚）、`page_numbers`（`simple` / `of_total` / `none`）、`font_scale`（0.8–1.25 字号缩放）和 `abstract`（独立摘要区）。
+支持 **8 种文档形态**（`doc_type`）：`report`、`book`、`article`、`brief`、`deck`（16:9 幻灯片，每个 `#` 为一页）、`paper`（双栏学术论文）、`resume`（紧凑简历）、`letter`（正式信函）及 `auto`。
+
+支持 **10 种纸张尺寸**：`A4`、`Letter`、`B5`、`A5`、`A4-landscape`、`Letter-landscape`、`B5-landscape`、`16:9`、`4:3`、`square`；并可自由组合 `chapter_style`（9 种章节头）、`font_preset`（7 套字族组合）、`margins`（`compact` / `normal` / `wide`）、`columns`（`1` / `2`）、`running_head`、`logo`、`custom_css`、`list_of_figures` / `list_of_tables`（自动图表目录）、`watermark`、`footer_note`、`page_numbers`（`simple` / `of_total` / `none`）、`font_scale`（0.8–1.25）与 `abstract`。
 
 ### 独立命令行（CLI）
 
 除了作为 DeepSeek Harness 插件，也可以直接在终端调用：
 
 ```bash
+# 初始化项目级配置（默认参数 + 自定义品牌主题示例）
+npx pdf-atelier init
+
 # 查看主题目录或按系列筛选
-npx pdf-atelier themes --collection work
+npx pdf-atelier themes --collection present
 
 # 导出带 YAML Frontmatter 的可编辑样稿
-npx pdf-atelier starter kiln > tea-notes.md
+npx pdf-atelier starter slate > pitch.md
 
-# 将 Markdown 渲染为精美 PDF
-npx pdf-atelier tea-notes.md -o tea-notes.pdf --page-size B5 --page-numbers of_total
+# 渲染单文件、开启监听模式、批量渲染目录，或仅导出 HTML 预览
+npx pdf-atelier pitch.md -o pitch.pdf --doc-type deck --page-size 16:9
+npx pdf-atelier docs/ -o dist/ --watch
+npx pdf-atelier tea-notes.md --html-only -o preview.html
 ```
 
 ## 它做什么
 
 装上之后，你只要说「把这些做成 PDF」。模型会调用 `atelier_pdf`，写一份带扩展语法的 Markdown，插件负责其余全部：
 
-- **主题跟着内容走。** 插件读标题、简介和正文，在 43 套完整的设计方向里选一套（含 6 套通篇暗色主题）。每套配色均经 OKLCH 与 WCAG 对比度校验。
-- **每份文档都有自己的封面。** 43 套程序化矢量插图由标题种子生成，同一份文档每次相同，不同文档各不相同。也可以传入自己的图片。
-- **内置 12 种数据图表与 3 类原生矢量图。** `chart` 支持柱状、堆叠、条形、折线（可选平滑曲线与参考线）、面积、环/饼、散点、雷达、热力矩阵、瀑布、棒棒糖和坡度图；`diagram` 无需外部引擎即可离线绘制流程图、甘特排期图和层次树图，全部自动沿用主题色且文字可选中复制。
-- **版式是设计好的。** 真实页码的目录、9 种章节扉页、带章名的页眉、分部页、自动编号的图表、不跨页的图注。中文排版按中文规矩来：中西文自动留白、全角引号、标点挤压。
+- **主题跟着内容走，也支持企业品牌扩展。** 插件在 47 套内置设计方向（含 7 套通篇暗色主题）中智能推荐，也支持在 `atelier.config.json` 中基于任意内置主题继承并定制专属品牌主题；所有配色均经 OKLCH 与 WCAG 对比度校验。
+- **每份文档都有自己的封面。** 47 套程序化矢量插图由标题种子生成，同一份文档每次相同，不同文档各不相同。也支持传入 `cover_image` 与 `logo`。
+- **内置 18 种数据图表与 7 类原生矢量图。** `chart` 支持柱状、堆叠、条形、折线、面积、环/饼、散点、雷达、热力矩阵、瀑布、棒棒糖、坡度、**组合双轴（combo）、仪表盘（gauge）、子弹图（bullet）、气泡图（bubble）、漏斗图（funnel）**；`diagram` 离线绘制**流程图（flow）、甘特图（gantt）、层次树（tree）、时序图（sequence）、思维导图（mindmap）、四象限（quadrant）、架构分层（layers）**，全部自动沿用主题色且文字可选中复制。
+- **版式是设计好的。** 真实页码的目录、自动图表目录、9 种章节扉页、带章名的页眉、分部页、自动编号的图表、不跨页的图注。中文排版按中文规矩来：中西文自动留白、全角引号、标点挤压。
 - **读得出问题。** 生成后插件把 PDF 读回来，自动收紧版式以消除只剩几行的尾页，检查表格/图表/公式横向溢出与未闭合指令，并把评审意见返回给模型。
 
 它还包含 [`@jaxzhou/dsh-mathmatic-symbol`](https://github.com/jaxzhou/dsh-mathmatic-symbol) 的全部功能（MIT 协议，作为依赖使用），工具改了名，所以两个插件同时开启也不会冲突。
@@ -98,7 +107,7 @@ npx pdf-atelier tea-notes.md -o tea-notes.pdf --page-size B5 --page-numbers of_t
 | 工具 | 做什么 |
 |---|---|
 | `atelier_pdf` | 扩展 Markdown → 完整设计好的 PDF |
-| `atelier_themes` | 按系列浏览、按内容推荐，按名称取 43 套可编辑样稿 |
+| `atelier_themes` | 按系列浏览、按内容推荐，按名称取 47 套可编辑样稿 |
 | `atelier_formula` | LaTeX → 不依赖字体的 SVG / PNG |
 | `atelier_figure` | 声明式几何图、函数图 → SVG / PNG |
 | `atelier_convert` | 公式、SVG 或图片文件 → 可嵌入的图片，并清洗外来 SVG |
@@ -151,8 +160,8 @@ Table: 紧贴表格前的这一行是表注。
 ````
 
 全部组件：
-- **提示与学术**：`key`、`note`、`tip`、`warn`、`example`、`summary`、`abstract`、`theorem`、`definition`、`lemma`、`corollary`、`proposition`、`remark`、`proof`（末尾自动附 `∎`）
-- **信息与结构**：`lead`、`quote`、`stats`、`steps`、`timeline`、`glossary`、`kv`、`checklist`、`bars`、`proscons`、`badges`、`flow`、`qa`、`cards`、`columns`、`compare`、`aside`、`part`、`pagebreak`
+- **提示与学术**：`key`、`note`、`tip`、`warn`、`example`、`summary`、`abstract`、`theorem`、`definition`、`lemma`、`corollary`、`proposition`、`remark`、`proof`（末尾自动附 `∎`）、`refs` / `references`（文献列表）
+- **信息与结构**：`lead`、`quote`、`stats`、`steps`、`timeline`、`glossary`、`kv`、`checklist`、`bars`、`proscons`、`badges`、`flow`、`qa`、`cards`、`columns`、`compare`、`pricing` / `tiers`（方案报价卡）、`signature`（正式签章区）、`matrix`（2×2 矩阵）、`aside`、`part`、`pagebreak`
 
 ## 经典系列 · `classic`
 

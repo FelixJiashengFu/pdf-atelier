@@ -1,7 +1,7 @@
 {
   "name": "dsh-pdf-atelier",
-  "version": "0.3.0",
-  "description": "PDF atelier for DeepSeek Harness & CLI: turn Markdown into a beautifully art-directed PDF with 43 themes, 14 cover layouts, 12 chart types, native SVG flow/Gantt/tree diagrams, font-free LaTeX and rich layout components.",
+  "version": "0.4.0",
+  "description": "PDF atelier for DeepSeek Harness & CLI: turn Markdown into art-directed PDFs, 16:9 decks, two-column papers, resumes and letters with 47 themes, 14 cover layouts, 18 chart types, 7 native SVG diagram engines, project configs and rich layout components.",
   "type": "module",
   "main": "lib/index.js",
   "bin": {

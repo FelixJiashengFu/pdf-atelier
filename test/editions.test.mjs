@@ -26,16 +26,17 @@ test('every font URL is packaged, including quoted WenKai subsets', () => {
 
 test('the catalogue, tool schema, recommendations and starters stay in sync', async () => {
   const all = (await browse({})).themes
-  assert.equal(all.length, 43)
-  assert.equal(EDITION_IDS.length, 30)
-  assert.equal(STARTER_IDS.length, 43)
-  assert.equal(MOTIFS.length, 43)
-  assert.deepEqual(COLLECTIONS, ['classic', 'study', 'arts', 'nature', 'work', 'life'])
+  assert.equal(all.length, 47)
+  assert.equal(EDITION_IDS.length, 34)
+  assert.equal(STARTER_IDS.length, 47)
+  assert.equal(MOTIFS.length, 47)
+  assert.deepEqual(COLLECTIONS, ['classic', 'study', 'arts', 'nature', 'work', 'life', 'present'])
   assert.deepEqual(tools.get('atelier_pdf').parameters.properties.cover_layout.enum, COVERS)
   assert.equal((await browse({ collection: 'classic' })).themes.length, 13)
   for (const col of ['study', 'arts', 'nature', 'work', 'life']) {
     assert.equal((await browse({ collection: col })).themes.length, 6, col)
   }
+  assert.equal((await browse({ collection: 'present' })).themes.length, 4, 'present')
   for (const t of all) {
     assert.equal(themeId(t.name), t.id)
     assert.equal(themeId(t.english), t.id)
