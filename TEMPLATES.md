@@ -1,6 +1,172 @@
-# 新版模板册
+# PDF 工坊模板册 · 53 套可编辑样稿
 
 每张图片都来自插件实际生成的 PDF。展开样稿可以复制完整参数，修改输出路径和正文后交给 `atelier_pdf`。文中的故事和数据仅供排版演示。
+
+[研究与学习](#研究与学习) · [学术与研读](#学术与研读) · [艺术与人文](#艺术与人文) · [山水与自然](#山水与自然) · [商业与工程](#商业与工程) · [风物与生活](#风物与生活) · [演示与公文](#演示与公文) · [经典系列](#经典系列)
+
+## 研究与学习
+
+### orbital
+
+**分子轨道 · Orbital**　青瓷纸上两色交错的轨道等值线，适合计算化学、构象比较与能量分析。
+
+![分子轨道封面](media/editions/orbital-1.jpg) | ![分子轨道内页](media/editions/orbital-2.jpg)
+--- | ---
+封面 `cameo` · 纹样 `lobes` | 章节 `specimen`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "orbital",
+  "path": "samples/orbital.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "四个构象的能量差",
+  "subtitle": "如何给计算结果选一个共同的零点",
+  "kicker": "Computational Chemistry   /   01",
+  "body": "# 把最低的一项移到零点\n\n下面是同一分子的四个候选构象。演示数据沿用同一计算设置，能量都已减去同一个参考值。现在把构象 B 设为新的零点。\n\n## 先复算一项\n\n原表中 A、B、C、D 依次为 4.2、2.4、7.5、5.6 kJ/mol。对每个构象取 $\\Delta E_i=E_i-E_B$，例如 A 的相对能量为 $4.2-2.4=1.8$ kJ/mol。\n\n~~~chart\n{\"type\":\"bar\",\"x\":[\"A\",\"B\",\"C\",\"D\"],\"values\":[1.8,0,5.1,3.2],\"height\":190,\"y_label\":\"相对能量 (kJ/mol)\",\"caption\":\"模拟数据。B 为参考构象，柱高表示各构象相对 B 的电子能量差。\"}\n~~~\n\n:::key 如何解读\nB 在这四个候选构象里电子能量最低。要讨论溶液中的平衡占比，还需说明温度、溶剂和自由能的计算方法。\n:::\n\n:::checklist\n- [ ] 填写方法、基组、电荷与自旋多重度\n- [ ] 核对每个构象的结构文件和能量单位\n:::",
+  "author": "PDF Atelier",
+  "org": "分子轨道   /   orbital"
+}
+```
+
+</details>
+
+### optics
+
+**光路手记 · Optical Bench**　深靛纸、冰蓝透镜与金色焦点，适合几何光学、成像实验与焦距测量。
+
+![光路手记封面](media/editions/optics-1.jpg) | ![光路手记内页](media/editions/optics-2.jpg)
+--- | ---
+封面 `horizon` · 纹样 `lens` | 章节 `index`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "optics",
+  "path": "samples/optics.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "透镜的焦距",
+  "subtitle": "从物距与像距到重复测量的范围",
+  "kicker": "Geometrical Optics   /   02",
+  "body": "# 每个点背后有三次读数\n\n取正的物距 $u$ 和实像距 $v$。在理想薄透镜模型中，焦距为 $f=uv/(u+v)$。以 $u=30$ cm、$v=15$ cm 为例，可得 $f=10$ cm。\n\n## 三组模拟测量\n\n表：各次读数换算所得的焦距，单位为 cm。\n\n| 物距 | 第一次 | 第二次 | 第三次 | 平均值 |\n|---|---:|---:|---:|---:|\n| 20 cm | 9.8 | 10.0 | 10.2 | 10.0 |\n| 25 cm | 10.0 | 10.1 | 10.2 | 10.1 |\n| 30 cm | 9.8 | 9.9 | 10.0 | 9.9 |\n\n~~~chart\n{\"type\":\"errorbar\",\"height\":195,\"items\":[{\"label\":\"20 cm\",\"low\":9.8,\"value\":10,\"high\":10.2},{\"label\":\"25 cm\",\"low\":10,\"value\":10.1,\"high\":10.2},{\"label\":\"30 cm\",\"low\":9.8,\"value\":9.9,\"high\":10}],\"x_label\":\"物距\",\"y_label\":\"焦距 (cm)\",\"caption\":\"模拟数据。圆点为均值，线段两端标记三次测量的最小值和最大值。\"}\n~~~\n\n:::tip 复测时记录\n保留每次的光具座刻度、距离零点和成像清晰度判断，方便检查读数差异来自哪里。\n:::",
+  "author": "PDF Atelier",
+  "org": "光路手记   /   optics"
+}
+```
+
+</details>
+
+### evidence
+
+**证据索引 · Evidence Index**　浅杏纸与石榴红索引签，适合论文精读、组会导读与证据摘录。
+
+![证据索引封面](media/editions/evidence-1.jpg) | ![证据索引内页](media/editions/evidence-2.jpg)
+--- | ---
+封面 `ribbon` · 纹样 `indexcards` | 章节 `margin`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "evidence",
+  "path": "samples/evidence.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "一张图能说明什么",
+  "subtitle": "把论文里的结论追溯到具体读数",
+  "kicker": "Journal Club   /   03",
+  "body": "# 用原始数字重写一句结论\n\n虚构论文《两种目录的检索表现》声称，加入主题索引能让人更快地找到章节。组会前，先把结果、范围和疑问分别写下来。\n\n:::kv\n- 证据位置 | 第 4 页，图 2 和图注\n- 任务 | 从同一本手册中找到指定章节\n- 参加者 | 12 人，每人试用两种目录\n- 指标 | 从打开手册到报出页码的秒数\n:::\n\n## 从图注到证据表\n\n| 条件 | 用时中位数 | 四分位距 |\n|---|---:|---:|\n| 普通目录 | 45 秒 | 14 秒 |\n| 带主题索引 | 36 秒 | 12 秒 |\n\n:::cards\n### 读数支持什么\n在这组任务里，两种目录的用时中位数相差 9 秒，相当于普通目录中位数的 20%。\n### 还缺什么\n逐人的配对记录没有给出。两组中位数的差，未必等于每个人节省时间的中位数。\n:::\n\n:::note 留给组会\n核对两种目录的试用顺序。若所有人都先用普通目录，第二次检索可能已经熟悉了手册。\n:::",
+  "author": "PDF Atelier",
+  "org": "证据索引   /   evidence"
+}
+```
+
+</details>
+
+### redo
+
+**错题回看 · Second Attempt**　奶油方格纸、孔雀蓝三角尺与朱墨批注，适合错题复盘和考前自测。
+
+![错题回看封面](media/editions/redo-1.jpg) | ![错题回看内页](media/editions/redo-2.jpg)
+--- | ---
+封面 `bookplate` · 纹样 `setsquare` | 章节 `plaque`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "redo",
+  "path": "samples/redo.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "少写的那个平方",
+  "subtitle": "一道面积单位换算题的订正与复练",
+  "kicker": "Second Attempt   /   04",
+  "body": "# 先画一个正方形\n\n示例题给出面积为 $36\\,\\mathrm{mm}^2$ 的正方形，要求用平方米表示。第一次作答得到 $0.036\\,\\mathrm{m}^2$。先别看答案，试着找出这个数是怎么算出来的。\n\n:::steps\n- 还原原解 | 把 36 除以 1000，只换算了一条边的单位。\n- 看清量纲 | 正方形的边长是 6 mm，也就是 0.006 m。\n- 回代验算 | 两条边各换算一次，0.006 × 0.006 得到 0.000036 平方米。\n:::\n\n## 记住换算因子\n\n$$1\\,\\mathrm{mm}^2=(10^{-3}\\,\\mathrm{m})^2=10^{-6}\\,\\mathrm{m}^2$$\n\n## 换一道再试\n\n:::checklist\n- [ ] 把 8 平方厘米换成平方米，写出换算因子\n- [ ] 把 2 立方毫米换成立方米，解释指数的变化\n:::\n\n:::example 做完再核对\n面积换算得到 $8\\times10^{-4}\\,\\mathrm{m}^2$，体积换算得到 $2\\times10^{-9}\\,\\mathrm{m}^3$。下次复练时，先把长度单位和指数一起写在括号内。\n:::",
+  "author": "PDF Atelier",
+  "org": "错题回看   /   redo"
+}
+```
+
+</details>
+
+### residual
+
+**残差方格 · Residual Grid**　灰紫坐标纸与杏黄偏差线，适合校准曲线、回归诊断和数据质控。
+
+![残差方格封面](media/editions/residual-1.jpg) | ![残差方格内页](media/editions/residual-2.jpg)
+--- | ---
+封面 `window` · 纹样 `regression` | 章节 `tag`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "residual",
+  "path": "samples/residual.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "直线两侧的偏差",
+  "subtitle": "把校准数据逐点代回拟合式",
+  "kicker": "Calibration   /   05",
+  "body": "# 残差的正负告诉你什么\n\n这组模拟数据用 $x$ 表示输入量，$y$ 表示仪器响应。给定拟合式 $\\hat y=10x+4$，逐点计算残差 $e=y-\\hat y$。\n\n| 输入量 | 1 | 2 | 3 | 4 | 5 |\n|---|---:|---:|---:|---:|---:|\n| 实测响应（模拟） | 13 | 25 | 34 | 45 | 53 |\n| 拟合响应 | 14 | 24 | 34 | 44 | 54 |\n| 残差 | −1 | +1 | 0 | +1 | −1 |\n\n~~~chart\n{\"type\":\"bar\",\"x\":[\"1\",\"2\",\"3\",\"4\",\"5\"],\"values\":[-1,1,0,1,-1],\"height\":195,\"show_values\":false,\"x_label\":\"输入量\",\"y_label\":\"残差\",\"caption\":\"示例残差图。两端的点低于拟合直线，第二、第四个点高于直线。\"}\n~~~\n\n:::key 先检查符号\n当 $x=2$ 时，实测响应比拟合响应多 1，因此残差为正。若整张图上下翻转，先核对减法顺序。\n:::\n\n只有五个点，每个输入量又只有一次记录。复测两端和中间位置，看看偏差方向是否重复出现。",
+  "author": "PDF Atelier",
+  "org": "残差方格   /   residual"
+}
+```
+
+</details>
+
+### replica
+
+**复现档案 · Replication Record**　冷杉墨、铜色分支和归档印记，适合分析复现、版本记录与数据交接。
+
+![复现档案封面](media/editions/replica-1.jpg) | ![复现档案内页](media/editions/replica-2.jpg)
+--- | ---
+封面 `frame` · 纹样 `branches` | 章节 `index`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "replica",
+  "path": "samples/replica.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "多出来的一行",
+  "subtitle": "复现一次均值计算，找回被合并的记录",
+  "kicker": "Reproducibility   /   06",
+  "body": "# 同一份文件为何得到两个均值\n\n示例文件 readings.csv 有四条独立记录。甲的报告写着 7，乙重新导出后得到 8。两人都保留了输入文件和结果表，可以从第一处差异开始核查。\n\n| 记录编号 | R01 | R02 | R03 | R04 |\n|---|---:|---:|---:|---:|\n| 读数 | 4 | 4 | 7 | 13 |\n\n~~~diagram\n{\"type\":\"flow\",\"direction\":\"LR\",\"nodes\":[{\"id\":\"raw\",\"label\":\"输入 4 行\",\"kind\":\"deep\"},{\"id\":\"id\",\"label\":\"按编号保留\"},{\"id\":\"value\",\"label\":\"按读数去重\"},{\"id\":\"a\",\"label\":\"甲 · 4 行 · 均值 7\",\"kind\":\"accent\"},{\"id\":\"b\",\"label\":\"乙 · 3 行 · 均值 8\",\"kind\":\"muted\"}],\"edges\":[{\"from\":\"raw\",\"to\":\"id\"},{\"from\":\"raw\",\"to\":\"value\"},{\"from\":\"id\",\"to\":\"a\"},{\"from\":\"value\",\"to\":\"b\"}],\"caption\":\"模拟分析流程。乙把同为 4 的两个独立读数合并了。\"}\n~~~\n\n## 留给下一位复现者\n\n:::checklist\n- [x] 核对记录编号，确认 R01 与 R02 来自两次独立测量\n- [x] 将脚本从 v1 的按读数去重改为 v2 的按编号核对\n- [ ] 归档原始文件、运行命令、依赖版本和两份结果表\n:::\n\n:::key 验收条件\n重新运行后须保留四个编号，合计 28，均值 7。另加一条重复编号的测试记录，确认脚本会提示核查。\n:::",
+  "author": "PDF Atelier",
+  "org": "复现档案   /   replica"
+}
+```
+
+</details>
 
 ## 学术与研读
 
@@ -23,7 +189,7 @@
   "title": "分子的指纹",
   "subtitle": "从积分面积读懂一张氢谱",
   "kicker": "NMR   /   读谱练习",
-  "body": "# 先看面积，再看峰形\n\n把三组信号的积分除以最小的一个。纸面上高低不齐的峰，换成面积以后，给出了一个很简单的整数比。\n\n:::stats\n- 3 | 信号 A | 三重峰\n- 2 | 信号 B | 四重峰\n- 3 | 信号 C | 单峰\n:::\n\n## 给每组信号一个位置\n\n表：练习谱的模拟读数，化学位移以 ppm 表示。\n\n| 信号 | 化学位移 | 原始积分 | 初步归属 |\n|---|---:|---:|---|\n| A | 1.25 | 9.0 | 乙基末端的甲基 |\n| B | 4.12 | 6.0 | 与氧相连的亚甲基 |\n| C | 2.05 | 9.0 | 另一组甲基 |\n\n把面积归一化，得到 $9:6:9 = 3:2:3$。A 与 B 的裂分方式提示它们可能相邻。下一步可以从原始谱图量出两组峰的间距。\n\n:::key 读谱自查\n峰高会随线宽变化。记录积分范围和基线，再用耦合常数检验乙基的归属。\n:::",
+  "body": "# 先看面积，再看峰形\n\n把三组信号的积分都除以最小值 6.0，得到 1.5、1、1.5。再把这三个数同时乘以 2，就能写成最简整数比。\n\n:::stats\n- 3 | 信号 A | 三重峰\n- 2 | 信号 B | 四重峰\n- 3 | 信号 C | 单峰\n:::\n\n## 给每组信号一个位置\n\n表：练习谱的模拟读数，化学位移以 ppm 表示。\n\n| 信号 | 化学位移 | 原始积分 | 初步归属 |\n|---|---:|---:|---|\n| A | 1.25 | 9.0 | 乙基末端的甲基 |\n| B | 4.12 | 6.0 | 与氧相连的亚甲基 |\n| C | 2.05 | 9.0 | 另一组甲基 |\n\n三组信号的面积之比为 $9:6:9 = 3:2:3$。A 与 B 的裂分方式提示它们可能相邻。下一步可以从原始谱图量出两组峰的间距。\n\n:::key 读谱自查\n峰高会随线宽变化。记录积分范围和基线，再用耦合常数检验乙基的归属。\n:::",
   "author": "PDF Atelier",
   "org": "光谱蓝   /   spectrum"
 }
@@ -817,6 +983,465 @@
   "body": "# 先听木头的收缩方向\n\n实木家具真正考验匠人的地方不在表面涂装，而在看不见的接缝里：顺纹与横纹交接时，必须为季节湿度变化留出呼吸的余量。\n\n## 常用材性对照\n\n~~~chart\n{\"type\":\"lollipop\",\"x\":[\"黑胡桃\",\"白橡木\",\"北美樱桃\",\"白蜡木\",\"榉木\"],\"values\":[1010,1360,950,1320,1300],\"unit\":\" lbf\",\"highlight\":\"max\",\"caption\":\"示例数据：五种常见家具用材的 Janka 硬度参考。\",\"height\":200}\n~~~\n\n## 空间搭配建议\n\n:::compare\n#### 浅色空间 · 白橡与白蜡\n适合采光克制的北向房间，搭配亚麻织物与微水泥地面，放大视觉尺度。\n---\n#### 沉静书房 · 胡桃与樱桃\n随光照氧化后色泽渐深，配黄铜五金与暖灰墙面，最耐长久使用。\n:::\n\n:::note 含水率提示\n北方供暖季室内湿度常低于 30%，大尺寸桌面宜采用燕尾穿带结构抑制翘曲。\n:::",
   "author": "PDF Atelier",
   "org": "木作志   /   timber"
+}
+```
+
+</details>
+
+## 演示与公文
+
+### slate
+
+**石板演示 · Slate Deck**　深石板蓝底、冰蓝棱镜与暖琥珀，适合 16:9 演示简报、技术演讲与产品发布。
+
+![石板演示封面](media/editions/slate-1.jpg) | ![石板演示内页](media/editions/slate-2.jpg)
+--- | ---
+封面 `frame` · 纹样 `prism` | 章节 `plaque`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "slate",
+  "path": "samples/slate.pdf",
+  "doc_type": "deck",
+  "number_chapters": true,
+  "title": "下一代边缘计算平台",
+  "subtitle": "面向低延迟推理与多租户隔离的产品发布简报",
+  "kicker": "Keynote Deck   /   2026",
+  "body": "# 为什么现在重构边缘推理\n\n过去一年，终端侧模型调用量增长了 4.6 倍。传统集中式云集群在跨区往返与高峰排队上已触及延迟上限。\n\n:::stats\n- 18 ms | 端到端 P95 | 下降 72%\n- 4.6x | 年度推理请求量\n- 99.99% | 区域 SLA\n:::\n\n# 分层架构总览\n\n~~~diagram\n{\"type\":\"layers\",\"caption\":\"四层解耦架构：从边缘接入到硬件加速执行。\",\"layers\":[{\"label\":\"接入层\",\"kind\":\"deep\",\"items\":[\"全球 Anycast\",\"边缘鉴权\",\"流式网关\"]},{\"label\":\"调度层\",\"kind\":\"accent\",\"items\":[\"热模型亲和路由\",\"弹性冷启动\",\"配额隔离\"]},{\"label\":\"推理层\",\"kind\":\"default\",\"items\":[\"TensorRT 引擎\",\"KV 前缀共享\",\"批处理合并\"]},{\"label\":\"观测层\",\"kind\":\"muted\",\"items\":[\"OpenTelemetry\",\"实时成本归因\",\"SLA 熔断\"]}]}\n~~~\n\n# 商业版本规划\n\n:::pricing\n### Starter | 免费 | 适合个人与原型\n- 每月 100 万次边缘推理\n- 3 个全球节点区域\n- 社区支持与基础指标\n### Pro | ¥1,499/月 | recommended\n- 每月 5,000 万次推理额度\n- 28 个全球低延迟节点\n- 专属前缀缓存与 SLA 保障\n### Enterprise | 定制 | 大规模集群\n- 独立 VPC 与专属硬件池\n- 7×24 架构师响应\n- 完整合规与审计留痕\n:::",
+  "author": "PDF Atelier",
+  "org": "石板演示   /   slate"
+}
+```
+
+</details>
+
+### atelier
+
+**画室专刊 · Atelier Press**　暖棉纸、普鲁士墨与朱红编织格，适合双栏专刊、深度特写与编辑杂志。
+
+![画室专刊封面](media/editions/atelier-1.jpg) | ![画室专刊内页](media/editions/atelier-2.jpg)
+--- | ---
+封面 `ribbon` · 纹样 `weave` | 章节 `index`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "atelier",
+  "path": "samples/atelier.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "城市公共空间重塑",
+  "subtitle": "微更新视角下的步行尺度与社区活力特刊",
+  "kicker": "Atelier Press   /   Issue 08",
+  "body": "# 街道重新回到人的尺度\n\n当一座城市停止把道路仅视作机动车通道，转角处的退界空间、荫蔽座椅与慢行步道便开始生长出新的公共生活。\n\n:::matrix\n### 高频社交触点\n咖啡外摆、口袋公园与社区书屋让步行 5 分钟内形成自然停留点。\n### 气候与通勤摩擦\n夏季热岛效应与非机动车道断点仍制约全天候步行体验。\n### 试点街区微改造\n优先在 3 条老城支路增设树池座椅与连续无障碍坡道。\n### 慢行网络连通\n将零散口袋空间串联为 12 公里连续滨水绿道。\n:::\n\n## 社区满意度追踪\n\n~~~chart\n{\"type\":\"bullet\",\"caption\":\"示例指标：一期改造街区核心体验指标与年度目标对照。\",\"items\":[{\"label\":\"步行可达性\",\"value\":86,\"target\":85,\"max\":100,\"ranges\":[55,78,100],\"unit\":\"%\"},{\"label\":\"夜间安全感\",\"value\":79,\"target\":84,\"max\":100,\"ranges\":[50,75,100],\"unit\":\"%\"},{\"label\":\"商户客流增幅\",\"value\":24,\"target\":20,\"max\":35,\"ranges\":[10,20,35],\"unit\":\"%\"}]}\n~~~\n\n:::refs\n- Gehl, J. (2010). *Cities for People*. Island Press.\n- Jacobs, J. (1961). *The Death and Life of Great American Cities*. Random House.\n:::",
+  "author": "PDF Atelier",
+  "org": "画室专刊   /   atelier"
+}
+```
+
+</details>
+
+### ivory
+
+**象牙简历 · Ivory CV**　象牙白纸、炭松绿与哑光黄铜，适合个人简历、高管履历与学术 CV。
+
+![象牙简历预览](media/editions/ivory-1.jpg)
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "ivory",
+  "path": "samples/ivory.pdf",
+  "doc_type": "resume",
+  "number_chapters": true,
+  "title": "林知远 · 高级系统架构师",
+  "subtitle": "分布式存储 · 推理基础设施 · 高可用工程",
+  "kicker": "Shanghai · lin@example.com · 8 Years Exp",
+  "body": "# 核心履历\n\n主导过日均十亿级请求规模的存储与推理调度系统架构演进，擅长在性能、成本与团队可维护性之间建立清晰的工程边界。\n\n:::timeline\n- 2023 – 至今 | 星云智能 · 首席基础设施工程师 | 负责多区域大模型推理网关与 KV 缓存集群，将 P99 尾延迟降低 58%，单卡吞吐提升 2.3 倍。\n- 2020 – 2023 | 澄明云科技 · 高级研发工程师 | 主导对象存储元数据分片改造，支撑 EB 级容量零停机迁移。\n- 2018 – 2020 | 远航数据 · 后端工程师 | 构建实时流式指标管线与自动化故障演练平台。\n:::\n\n# 技术栈与能力矩阵\n\n:::badges\nRust · Go · TypeScript · Kubernetes · Distributed Consensus · CUDA · eBPF · Observability\n:::\n\n:::bars\n- 分布式系统与高可用架构 | 95% | 8 年生产集群实战\n- 大模型推理优化与调度 | 90% | 熟悉 vLLM / TensorRT-LLM\n- 技术团队建设与跨部门协同 | 85% | 带领 14 人基础设施小组\n:::",
+  "author": "PDF Atelier",
+  "org": "象牙简历   /   ivory"
+}
+```
+
+</details>
+
+### manuscript
+
+**公文信笺 · Official Letter**　素棉信笺、靛青与朱红印格，适合正式信函、推荐信、公文函件与行政备忘。
+
+![公文信笺预览](media/editions/manuscript-1.jpg)
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "manuscript",
+  "path": "samples/manuscript.pdf",
+  "doc_type": "letter",
+  "number_chapters": true,
+  "title": "关于设立开源排版研究基金的函",
+  "subtitle": "致学术委员会与合作机构各位委员",
+  "kicker": "函字〔2026〕第 014 号",
+  "body": "# 设立背景与资助方向\n\n各位委员：\n\n近年来，科研论文、技术白皮书与教学讲义的跨媒介出版需求持续增长，但高质量中文与双语自动排版工具仍面临字体许可复杂、图表风格割裂等共性瓶颈。经筹备组讨论，拟设立「开源排版研究专项基金」，支持离线矢量图表、开源中文字体与无障碍文档标准研发。\n\n:::kv\n- 资助周期 | 2026 年 7 月 – 2027 年 6 月\n- 首批名额 | 6 个开源研究项目\n- 协议要求 | MIT / Apache-2.0 / SIL OFL\n- 申报截止 | 2026 年 5 月 31 日\n:::\n\n特此致函，恳请各位委员于本月底前就评审细则提出宝贵意见。\n\n:::signature\n- 发起单位 | 开放文档实验室 | 2026 年 4 月 18 日\n- 学术顾问 | 周明远 教授 | 2026 年 4 月 18 日\n:::",
+  "author": "PDF Atelier",
+  "org": "公文信笺   /   manuscript"
+}
+```
+
+</details>
+
+## 经典系列
+
+### xuan
+
+**宣纸朱砂 · Rice Paper & Cinnabar**　宣纸底、松烟墨、朱砂印：文史、哲学、古典、散文、中国主题。
+
+![宣纸朱砂封面](media/editions/xuan-1.jpg) | ![宣纸朱砂内页](media/editions/xuan-2.jpg)
+--- | ---
+封面 `scroll` · 纹样 `mountains` | 章节 `numeral`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "xuan",
+  "path": "samples/xuan.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "江南烟雨录",
+  "subtitle": "旧游杂记三则",
+  "kicker": "文史札记   /   卷一",
+  "body": "# 桥头听雨\n\n清明前后多微雨。清晨行至石桥畔，远山只余两三道淡墨，桥下乌篷船缓行而过，桨声在水面荡开又很快沉寂。\n\n:::quote author=\"旧游笔记\"\n雨意未收时，看山不如看雾，看水不如听檐声。\n:::\n\n## 三处停留\n\n:::glossary\n- 石桥 | 青石板已被踩得微亮，雨后格外清润。\n- 茶寮 | 临水仅摆三张竹桌，炭炉上的铁壶轻响。\n- 旧肆 | 檐下悬着木牌，收着几册民国印本散文。\n:::",
+  "author": "PDF Atelier",
+  "org": "宣纸朱砂   /   xuan"
+}
+```
+
+</details>
+
+### reagent
+
+**试剂青 · Reagent Teal**　冷静的青绿与珊瑚橙：化学、材料、实验报告、药学。
+
+![试剂青封面](media/editions/reagent-1.jpg) | ![试剂青内页](media/editions/reagent-2.jpg)
+--- | ---
+封面 `field` · 纹样 `hexlattice` | 章节 `band`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "reagent",
+  "path": "samples/reagent.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "酯化反应动力学",
+  "subtitle": "酸催化条件下的转化率追踪",
+  "kicker": "Lab Report   /   Exp 04",
+  "body": "# 反应条件与转化率\n\n在恒温回流条件下，每隔十五分钟取样测定游离酸滴定值，计算乙酸与正丁醇的即时转化率与表观速率常数 $k$。\n\n:::stats\n- 86.4% | 平衡转化率\n- 85 °C | 恒温浴温度\n- 0.5 mol% | 催化剂用量\n:::\n\n## 动力学曲线\n\n~~~chart\n{\"type\":\"line\",\"x\":[\"0m\",\"15m\",\"30m\",\"45m\",\"60m\",\"90m\"],\"values\":[0,34,58,72,81,86.4],\"unit\":\"%\",\"smooth\":true,\"caption\":\"示例数据：不同时间点的酯化转化率。\",\"height\":195}\n~~~\n\n:::key 实验要点\n及时分出反应生成的水可显著打破酯化平衡，将表观转化率提升至 90% 以上。\n:::",
+  "author": "PDF Atelier",
+  "org": "试剂青   /   reagent"
+}
+```
+
+</details>
+
+### euclid
+
+**欧几里得 · Byrne’s Euclid**　奶油纸上的朱红、普鲁士蓝与藤黄，致敬 Byrne 版《几何原本》：数学、几何、逻辑、理论。
+
+![欧几里得封面](media/editions/euclid-1.jpg) | ![欧几里得内页](media/editions/euclid-2.jpg)
+--- | ---
+封面 `split` · 纹样 `construction` | 章节 `rule`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "euclid",
+  "path": "samples/euclid.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "勾股与面积守恒",
+  "subtitle": "用四块直角三角形拼出勾股定理",
+  "kicker": "Geometry   /   Prop. I.47",
+  "body": "# 不必死记的几何证明\n\n剪出四个全等的直角三角形。在一个大正方形的每个角放一块，让相邻两块的长短直角边恰好拼成大正方形的一条边。中间留下的是什么形状？\n\n:::theorem 勾股定理\n设直角三角形的两条直角边为 $a, b$，斜边为 $c$，则必有\n$$a^2 + b^2 = c^2.$$\n:::\n\n~~~figure\n{\"width\":420,\"height\":240,\"xRange\":[-1,5],\"yRange\":[-1,4],\"axes\":false,\"grid\":false,\"caption\":\"直角边为 3 与 4 的经典直角三角形。\",\"elements\":[{\"type\":\"polygon\",\"points\":[[0,0],[4,0],[0,3]],\"fill\":\"accent\",\"fill_opacity\":0.16},{\"type\":\"segment\",\"from\":[0,0],\"to\":[4,0],\"label\":\"b=4\",\"label_offset\":[0,16]},{\"type\":\"segment\",\"from\":[0,0],\"to\":[0,3],\"label\":\"a=3\",\"label_offset\":[-26,0]},{\"type\":\"segment\",\"from\":[4,0],\"to\":[0,3],\"color\":\"accent2\",\"label\":\"c=5\",\"label_offset\":[18,-14]}]}\n~~~\n\n:::proof\n大正方形的边长是 $a+b$。中间的四条边都是斜边，长为 $c$。每个内角与原三角形的两个锐角合成平角，因此都是直角。大正方形减去四个三角形，恰好剩下这个小正方形。\n\n$$c^2=(a+b)^2-4\\times\\frac{ab}{2}=a^2+b^2$$\n:::",
+  "author": "PDF Atelier",
+  "org": "欧几里得   /   euclid"
+}
+```
+
+</details>
+
+### nocturne
+
+**夜航 · Nocturne**　通篇深色、星光金字：天文、宇宙、物理前沿、科幻、未来展望。
+
+![夜航封面](media/editions/nocturne-1.jpg) | ![夜航内页](media/editions/nocturne-2.jpg)
+--- | ---
+封面 `field` · 纹样 `orbits` | 章节 `rule`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "nocturne",
+  "path": "samples/nocturne.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "系外行星凌星巡天",
+  "subtitle": "从微弱光变曲线寻找遥远世界",
+  "kicker": "Astrophysics   /   Log 09",
+  "body": "# 千分之一的光度跌落\n\n当一颗系外行星经过母恒星前方时，望远镜捕捉到的并非影像，而是一道极其规则、深仅千分之几的光度凹槽。\n\n:::stats\n- 1.42 d | 轨道周期\n- 0.38% | 凌星深度\n- 112 pc | 恒星距离\n:::\n\n## 光变观测\n\n~~~chart\n{\"type\":\"line\",\"x\":[\"-2h\",\"-1h\",\"-0.5h\",\"0h\",\"+0.5h\",\"+1h\",\"+2h\"],\"values\":[1.0,0.9998,0.9964,0.9962,0.9965,0.9999,1.0],\"caption\":\"示例数据：归一化相对光度随凌星相位的演化。\",\"height\":195}\n~~~",
+  "author": "PDF Atelier",
+  "org": "夜航   /   nocturne"
+}
+```
+
+</details>
+
+### moss
+
+**苔原 · Moss & Clay**　苔绿配陶土色，等高线纹样：生态、农业、地理、气候、户外、可持续。
+
+![苔原封面](media/editions/moss-1.jpg) | ![苔原内页](media/editions/moss-2.jpg)
+--- | ---
+封面 `field` · 纹样 `contour` | 章节 `band`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "moss",
+  "path": "samples/moss.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "流域植被调查",
+  "subtitle": "海拔梯度上的针阔叶过渡带",
+  "kicker": "Field Survey   /   Plot B",
+  "body": "# 坡向决定的群落边界\n\n同一海拔下，阴坡冷杉林线比阳坡低出近两百米。土壤含水率与春季融雪速度共同塑造了这一条肉眼可见的生态交错带。\n\n:::kv\n- 样地海拔 | 1,650 – 2,180 m\n- 样方面积 | 20 m × 20 m\n- 优势乔木 | 巴山冷杉 · 红桦\n- 调查季节 | 晚春至初夏\n:::\n\n:::steps\n- 布设样线 | 沿等高线每上升 100 m 设立一个标准样方。\n- 郁闭度测量 | 四角与中心五点取均值，记录冠层开度。\n- 土壤采样 | 去除枯落物后取 0–15 cm 表土测 pH 与有机质。\n:::",
+  "author": "PDF Atelier",
+  "org": "苔原   /   moss"
+}
+```
+
+</details>
+
+### ledger
+
+**账簿 · Ledger Green**　墨绿与黄铜，克制的商业气质：金融、经济、投资、咨询、年报、商业计划。
+
+![账簿封面](media/editions/ledger-1.jpg) | ![账簿内页](media/editions/ledger-2.jpg)
+--- | ---
+封面 `field` · 纹样 `bars` | 章节 `rule`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "ledger",
+  "path": "samples/ledger.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "年度经营概览",
+  "subtitle": "毛利率修复与现金流质量分析",
+  "kicker": "Annual Review   /   FY26",
+  "body": "# 增长来自结构优化\n\n全年营收温和增长 14%，但高毛利订阅业务占比提升 6 个百分点，推动经营性现金流创下近五年新高。\n\n:::stats\n- 14.2% | 营收增速\n- 46.8% | 综合毛利率 | +3.1 pp\n- 1.24x | 现金转化率\n:::\n\n## 季度收入结构\n\n~~~chart\n{\"type\":\"stacked\",\"x\":[\"Q1\",\"Q2\",\"Q3\",\"Q4\"],\"unit\":\"M\",\"caption\":\"示例数据：各季度软件订阅与专业服务收入。\",\"height\":195,\"series\":[{\"name\":\"订阅收入\",\"values\":[28,32,37,43]},{\"name\":\"专业服务\",\"values\":[14,13,12,11]}]}\n~~~",
+  "author": "PDF Atelier",
+  "org": "账簿   /   ledger"
+}
+```
+
+</details>
+
+### graphite
+
+**石墨 · Graphite Signal**　石墨灰配信号蓝与荧光黄，等宽标签：软件、工程、API、架构、技术文档。
+
+![石墨封面](media/editions/graphite-1.jpg) | ![石墨内页](media/editions/graphite-2.jpg)
+--- | ---
+封面 `field` · 纹样 `circuit` | 章节 `band`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "graphite",
+  "path": "samples/graphite.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "插件网关架构说明",
+  "subtitle": "沙箱隔离、流式传输与超时治理",
+  "kicker": "RFC-018   /   Core",
+  "body": "# 为什么采用进程级隔离\n\n将第三方扩展运行在独立子进程并通过标准输入输出传递 JSON-RPC，可以在零网络暴露的前提下实现确定性取消与崩溃自愈。\n\n~~~diagram\n{\"type\":\"flow\",\"direction\":\"LR\",\"caption\":\"请求从宿主进入沙箱执行并返回的完整路径。\",\"nodes\":[{\"id\":\"host\",\"label\":\"宿主进程\",\"kind\":\"deep\"},{\"id\":\"val\",\"label\":\"Schema 校验\",\"kind\":\"accent\"},{\"id\":\"proc\",\"label\":\"沙箱工作进程\"},{\"id\":\"res\",\"label\":\"结构化结果\",\"kind\":\"muted\"}],\"edges\":[{\"from\":\"host\",\"to\":\"val\"},{\"from\":\"val\",\"to\":\"proc\",\"label\":\"stdio\"},{\"from\":\"proc\",\"to\":\"res\"}]}\n~~~\n\n~~~js\nexport async function invoke(tool, args, signal) {\n  if (signal?.aborted) throw new Error('cancelled')\n  return await tool.execute(args, { signal })\n}\n~~~",
+  "author": "PDF Atelier",
+  "org": "石墨   /   graphite"
+}
+```
+
+</details>
+
+### tide
+
+**潮汐 · Tide**　海军蓝配珊瑚，清爽有序：医学、公共卫生、海洋、气象、物理教学。
+
+![潮汐封面](media/editions/tide-1.jpg) | ![潮汐内页](media/editions/tide-2.jpg)
+--- | ---
+封面 `field` · 纹样 `waves` | 章节 `band`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "tide",
+  "path": "samples/tide.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "沿海季风观测简报",
+  "subtitle": "近岸涌浪周期与潮位叠加评估",
+  "kicker": "Oceanography   /   Brief",
+  "body": "# 天文大潮遇上偏东涌浪\n\n当农历朔望大潮与外海长周期涌浪同相叠加时，即使近岸风力不大，低洼防波堤仍可能出现短时越浪。\n\n:::stats\n- 3.4 m | 预测最高潮位\n- 11.2 s | 有效涌浪周期\n- 24 h | 重点预警窗口\n:::\n\n:::warn 防护提示\n观测站建议在满潮前后两小时封闭亲水栈道，并加强低洼排水闸门的实时液位巡检。\n:::",
+  "author": "PDF Atelier",
+  "org": "潮汐   /   tide"
+}
+```
+
+</details>
+
+### terra
+
+**赤陶 · Terracotta Studio**　赤陶与茄紫，包豪斯式几何：艺术、设计、建筑、时尚、作品集。
+
+![赤陶封面](media/editions/terra-1.jpg) | ![赤陶内页](media/editions/terra-2.jpg)
+--- | ---
+封面 `split` · 纹样 `bauhaus` | 章节 `numeral`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "terra",
+  "path": "samples/terra.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "红砖与光影构图",
+  "subtitle": "立面开口比例的几何练习",
+  "kicker": "Studio Folio   /   02",
+  "body": "# 墙面是一种容器\n\n不追求繁复的装饰线条，仅依靠深窗洞、挑檐与素面陶土砖的凹凸进退，让正午与黄昏在墙上刻出截然不同的几何投影。\n\n:::cards\n### 比例\n窗洞高宽比严格控制在 $1:\\sqrt{2}$，与砖缝模数对齐。\n### 材质\n选用本地烧制的亚光赤陶砖，保留窑变带来的细微色差。\n:::",
+  "author": "PDF Atelier",
+  "org": "赤陶   /   terra"
+}
+```
+
+</details>
+
+### playground
+
+**游乐场 · Playground**　奶黄底配番茄红与湖蓝，圆润活泼：儿童、入门教程、科普、家长读物。
+
+![游乐场封面](media/editions/playground-1.jpg) | ![游乐场内页](media/editions/playground-2.jpg)
+--- | ---
+封面 `field` · 纹样 `confetti` | 章节 `band`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "playground",
+  "path": "samples/playground.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "为什么天空是蓝的",
+  "subtitle": "写给小朋友的阳光捉迷藏故事",
+  "kicker": "科学小绘本   /   第 3 课",
+  "body": "# 阳光为什么会拐弯\n\n看一眼头顶的晴空。太阳明明在另一边，为什么这里也会亮呢？原来，空气里的小分子会让一部分阳光改变方向，这个现象叫作散射。\n\n:::steps\n- 第一步 | 阳光带着许多颜色进入大气层。蓝光的波长比红光短。\n- 第二步 | 空气分子更容易把蓝光散射开。我们仰望晴空，就会从许多方向收到蓝光。\n- 第三步 | 傍晚，阳光穿过的空气更厚。更多蓝光在途中被散射出去，直射过来的阳光就偏橙红色了。\n:::\n\n:::tip 动手小实验\n把手电筒贴近一杯清水，从杯子侧面观察。滴一滴牛奶搅匀再看，光束是不是更明显了？牛奶里的小颗粒把一部分光散射到了你这边。\n:::",
+  "author": "PDF Atelier",
+  "org": "游乐场   /   playground"
+}
+```
+
+</details>
+
+### plum
+
+**梅子 · Plum**　梅紫配玫瑰灰，温润内敛：心理、教育、社会、人物、生活方式、个人陈述。
+
+![梅子封面](media/editions/plum-1.jpg) | ![梅子内页](media/editions/plum-2.jpg)
+--- | ---
+封面 `paper` · 纹样 `ripple` | 章节 `rule`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "plum",
+  "path": "samples/plum.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "安静成长的三年",
+  "subtitle": "写给自我复盘的一封长信",
+  "kicker": "Personal Essay   /   2026",
+  "body": "# 学会给情绪留出缓冲带\n\n以前总以为效率意味着填满每一段日程；后来才明白，真正决定长期步调的，是在忙碌之间留出能听见自己声音的半小时。\n\n:::quote\n慢一点并不代表落后，而是为了看清脚下的路是不是自己想去的方向。\n:::\n\n## 三个小习惯\n\n:::checklist\n- [x] 每周日傍晚用二十分钟复盘本周收获\n- [x] 每天留出不看屏幕的阅读时段\n- [ ] 每月和一位久未联系的朋友认真长谈一次\n:::",
+  "author": "PDF Atelier",
+  "org": "梅子   /   plum"
+}
+```
+
+</details>
+
+### chlorophyll
+
+**叶绿 · Chlorophyll**　叶绿配品红，生命科学的鲜活：生物、基因、细胞、神经、医学研究。
+
+![叶绿封面](media/editions/chlorophyll-1.jpg) | ![叶绿内页](media/editions/chlorophyll-2.jpg)
+--- | ---
+封面 `field` · 纹样 `helix` | 章节 `band`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "chlorophyll",
+  "path": "samples/chlorophyll.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "单细胞转录组注释",
+  "subtitle": "从聚类图谱到功能通路富集",
+  "kicker": "Bioinformatics   /   Note",
+  "body": "# 标志基因与细胞亚群\n\n降维聚类只是第一步。只有结合已知谱系标志基因的表达分布与差异通路富集，才能避免把细胞周期状态误判为全新细胞类型。\n\n:::kv\n- 测序平台 | 10x Chromium v3\n- 质控阈值 | 线粒体占比 < 10%\n- 检出基因中位数 | 2,480 / cell\n- 聚类分辨率 | Leiden 0.6\n:::\n\n:::key 质控原则\n跨批次整合前先检查样本级线粒体与核糖体比例，防止过度校正抹平真实生物学差异。\n:::",
+  "author": "PDF Atelier",
+  "org": "叶绿   /   chlorophyll"
+}
+```
+
+</details>
+
+### synapse
+
+**突触 · Synapse**　深紫靛底的页眉配电光青：人工智能、机器学习、数据科学、算法。
+
+![突触封面](media/editions/synapse-1.jpg) | ![突触内页](media/editions/synapse-2.jpg)
+--- | ---
+封面 `split` · 纹样 `network` | 章节 `band`
+
+<details><summary>复制完整的 atelier_pdf 参数</summary>
+
+```json
+{
+  "theme": "synapse",
+  "path": "samples/synapse.pdf",
+  "doc_type": "report",
+  "number_chapters": true,
+  "title": "注意力机制的显存账",
+  "subtitle": "长上下文推理中的带宽与计算墙",
+  "kicker": "ML Systems   /   Note 05",
+  "body": "# 为什么解码阶段卡在显存带宽\n\n预填充阶段可以充分利用矩阵乘算力，但自回归解码每生成一个 token 都要把整段历史 KV 缓存从显存搬进计算单元，算术强度急剧下降。\n\n:::stats\n- $O(L^2)$ | 预填充计算复杂度\n- $O(L)$ | 单步解码访存量\n- 4x | GQA 缓存压缩比\n:::\n\n## 优化思路\n\n:::cards\n### 分组查询注意力\n多个查询头共享同一组键值投影，在不显著损失精度的前提下大幅削减显存占用。\n### 分页缓存管理\n按固定块大小动态分配 KV 显存，消除连续预留带来的碎片浪费。\n:::",
+  "author": "PDF Atelier",
+  "org": "突触   /   synapse"
 }
 ```
 

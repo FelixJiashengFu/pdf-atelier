@@ -2,7 +2,25 @@
 
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的 Markdown 排版插件与独立 CLI。用同一份正文，可以排成带扉页的研究报告、藏书风格的长文、16:9 演示幻灯片、双栏学术论文、个人简历、正式信函，也可以做成一页讲义或手账。
 
-**47 套主题（7 大系列）　·　8 种文档形态　·　14 种封面构图　·　18 种数据图表　·　7 类原生矢量图　·　项目级配置与自定义品牌主题**
+**53 套主题（8 大系列）　·　8 种文档形态　·　14 种封面构图　·　21 种数据图表　·　7 类原生矢量图　·　项目级配置与自定义品牌主题**
+
+[浏览全套模板与实图](TEMPLATES.md) · [查找 21 种图表的 JSON 写法](docs/charts.md) · [下载统计练习源稿](examples/measurement.md) · [预检和批量导出](#预检和批量导出)
+
+## 研究与学习 · research
+
+| [分子轨道 · orbital](TEMPLATES.md#orbital) | [光路手记 · optics](TEMPLATES.md#optics) | [残差方格 · residual](TEMPLATES.md#residual) |
+| --- | --- | --- |
+| [![四个构象的能量差](media/editions/orbital-1.jpg)](TEMPLATES.md#orbital) | [![透镜的焦距](media/editions/optics-1.jpg)](TEMPLATES.md#optics) | [![直线两侧的偏差](media/editions/residual-1.jpg)](TEMPLATES.md#residual) |
+| ![构象能量换算](media/editions/orbital-2.jpg) | ![焦距测量与误差棒](media/editions/optics-2.jpg) | ![逐点复算残差](media/editions/residual-2.jpg) |
+| 把最低能量构象设为零点，检查单位和计算设置 | 从重复测量到均值和观测范围 | 把实测值代回拟合式，检查残差方向 |
+
+另外三套适合写组会和复习笔记。[证据索引](TEMPLATES.md#evidence)带你从图注核对论文结论，[错题回看](TEMPLATES.md#redo)提供错因、验算和复练题，[复现档案](TEMPLATES.md#replica)追踪一次去重操作怎样改变均值。
+
+试试这条指令。
+
+> 用「光路手记」排版这份实验记录。先用 atelier_check 检查数据和图片，再用严格模式导出。误差棒两端用最小值和最大值，图注写清楚每组测量次数。
+
+## 更多版式
 
 | [光谱蓝](TEMPLATES.md#spectrum) | [黑曜简报](TEMPLATES.md#monolith) | [经纬年报](TEMPLATES.md#meridian) |
 | --- | --- | --- |
@@ -37,12 +55,12 @@
 | 05 | [松绿黑板 · chalk](TEMPLATES.md#chalk) | [白墙画廊 · gallery](TEMPLATES.md#gallery) | [极光 · aurora](TEMPLATES.md#aurora) | [模数网格 · modula](TEMPLATES.md#modula) | [黑胶夜话 · vinyl](TEMPLATES.md#vinyl) |
 | 06 | [羊皮纸札 · vellum](TEMPLATES.md#vellum) | [蔷薇笺 · rose](TEMPLATES.md#rose) | [芦汀 · reed](TEMPLATES.md#reed) | [遥测 · telemetry](TEMPLATES.md#telemetry) | [木作志 · timber](TEMPLATES.md#timber) |
 
-新增 **演示与公文 · `present`** 系列（4 套主题）：`slate`（石板演示 · 16:9 幻灯片）、`atelier`（工坊提案 · 品牌策划）、`ivory`（象牙履历 · 简历）、`manuscript`（笺牍 · 正式信函）。
+**演示与公文 · `present`** 系列（4 套主题）：`slate`（石板演示 · 16:9 幻灯片）、`atelier`（工坊提案 · 品牌策划）、`ivory`（象牙履历 · 简历）、`manuscript`（笺牍 · 正式信函）。
 
 ### 工具调用
 
-- 给 `atelier_themes` 传 `{"collection":"work","brief":"安全审计报告"}`，只看商业与工程系列并按内容排序。可选系列：`classic`、`study`、`arts`、`nature`、`work`、`life`、`present`。
-- 传 `{"theme":"黑曜简报"}` 查看选定主题。**全部 47 套主题**均返回可直接传给 `atelier_pdf` 的 `starter` 对象。请替换示例内容和输出路径。
+- 给 `atelier_themes` 传 `{"collection":"work","brief":"安全审计报告"}`，只看商业与工程系列并按内容排序。可选系列：`classic`、`study`、`arts`、`nature`、`work`、`life`、`present`、`research`。
+- 传 `{"theme":"黑曜简报"}` 查看选定主题。**全部 53 套主题**均返回可直接传给 `atelier_pdf` 的 `starter` 对象。请替换示例内容和输出路径。
 - `atelier_pdf` 接受中文名、英文名或 ID，支持项目级 `atelier.config.json`（含自定义品牌主题 `themes` 与默认参数）与 Markdown 顶部 **YAML Frontmatter**（优先级：显式参数 > Frontmatter > 项目配置）。
 
 ```json
@@ -68,35 +86,63 @@
 
 支持 **8 种文档形态**（`doc_type`）：`report`、`book`、`article`、`brief`、`deck`（16:9 幻灯片，每个 `#` 为一页）、`paper`（双栏学术论文）、`resume`（紧凑简历）、`letter`（正式信函）及 `auto`。
 
-支持 **10 种纸张尺寸**：`A4`、`Letter`、`B5`、`A5`、`A4-landscape`、`Letter-landscape`、`B5-landscape`、`16:9`、`4:3`、`square`；并可自由组合 `chapter_style`（9 种章节头）、`font_preset`（7 套字族组合）、`margins`（`compact` / `normal` / `wide`）、`columns`（`1` / `2`）、`running_head`、`logo`、`custom_css`、`list_of_figures` / `list_of_tables`（自动图表目录）、`watermark`、`footer_note`、`page_numbers`（`simple` / `of_total` / `none`）、`font_scale`（0.8–1.25）与 `abstract`。
+可选 **10 种纸张尺寸**，包括 `A4`、`Letter`、`B5`、`A5`、`A4-landscape`、`Letter-landscape`、`B5-landscape`、`16:9`、`4:3`、`square`；并可自由组合 `chapter_style`（9 种章节头）、`font_preset`（7 套字族组合）、`margins`（`compact` / `normal` / `wide`）、`columns`（`1` / `2`）、`running_head`、`logo`、`custom_css`、`list_of_figures` / `list_of_tables`（自动图表目录）、`watermark`、`footer_note`、`page_numbers`（`simple` / `of_total` / `none`）、`font_scale`（0.8–1.25）与 `abstract`。
 
 ### 独立命令行（CLI）
 
-除了作为 DeepSeek Harness 插件，也可以直接在终端调用：
+命令行要求 Node.js 22.19 或更新版本。安装后可直接在终端调用。
 
 ```bash
+npm install -g github:FelixJiashengFu/pdf-atelier
+
 # 初始化项目级配置（默认参数 + 自定义品牌主题示例）
-npx pdf-atelier init
+pdf-atelier init
 
 # 查看主题目录或按系列筛选
-npx pdf-atelier themes --collection present
+pdf-atelier themes --collection present
 
 # 导出带 YAML Frontmatter 的可编辑样稿
-npx pdf-atelier starter slate > pitch.md
+pdf-atelier starter slate > pitch.md
 
 # 渲染单文件、开启监听模式、批量渲染目录，或仅导出 HTML 预览
-npx pdf-atelier pitch.md -o pitch.pdf --doc-type deck --page-size 16:9
-npx pdf-atelier docs/ -o dist/ --watch
-npx pdf-atelier tea-notes.md --html-only -o preview.html
+pdf-atelier pitch.md -o pitch.pdf --doc-type deck --page-size 16:9
+pdf-atelier docs/ -o dist/ --watch
+pdf-atelier tea-notes.md --html-only -o preview.html
+```
+
+## 预检和批量导出
+
+```bash
+pdf-atelier starter optics > optics.md
+pdf-atelier optics.md --check
+pdf-atelier optics.md --strict -o report.pdf
+pdf-atelier docs/ --check --json
+```
+
+- **预检**会逐份解析源文件，检查标题、主题、配置、图片路径、代码围栏、脚注、公式和图表。`--check` 不启动 Chrome，也不写出文档。`--json` 返回数组，每个输入都有 `input` 和 `ok`。警告和错误都会令退出码为 1。可在构建脚本中先预检、再导出。
+- **严格导出**会在写入前检查警告，包括打印时图片解码失败、部分元素超宽和幻灯片多出页面。出错时保留已有 PDF。普通导出仍可带警告生成，排版建议 `review` 不会阻断导出。自动检查有范围限制，交付前请查看实际页面。
+- **批量渲染**读取目录第一层的 `.md` 和 `.markdown` 文件。输出目录即使只有一份输入也会创建。同名目标会在整批开始前报错，其他单篇出错时继续处理剩余文档。`--watch` 会跟踪启动时收集的文件，连续保存时按文件排队重印。
+- **路径**以当前工作区为准，PDF 和 HTML 输出必须在工作区内，目标不能是符号链接。成功导出会替换同路径的普通文件。自定义配置用 `--config project.json`，工具调用用 `config`。
+
+在插件中把同一份正文和排版选项传给 `atelier_check`，确认 `ok` 后再给 `atelier_pdf` 加上 `path` 和 `"strict": true`。预检只检查源稿，分页、字体、图片解码和溢出需实际打印才能核实。
+
+### 一份可复算的统计练习
+
+克隆仓库后，在根目录运行下列命令。[同样的均值，不同的波动](examples/measurement.md)用两组模拟读数演示直方图如何分箱、箱线图如何表示四分位距、误差棒端点如何定义。所有输入和图注均可编辑。
+
+```bash
+npm ci
+node bin/pdf-atelier.mjs examples/measurement.md --check --json
+node bin/pdf-atelier.mjs examples/measurement.md --strict -o samples/measurement.pdf
 ```
 
 ## 它做什么
 
 装上之后，你只要说「把这些做成 PDF」。模型会调用 `atelier_pdf`，写一份带扩展语法的 Markdown，插件负责其余全部：
 
-- **主题跟着内容走，也支持企业品牌扩展。** 插件在 47 套内置设计方向（含 7 套通篇暗色主题）中智能推荐，也支持在 `atelier.config.json` 中基于任意内置主题继承并定制专属品牌主题；所有配色均经 OKLCH 与 WCAG 对比度校验。
-- **每份文档都有自己的封面。** 47 套程序化矢量插图由标题种子生成，同一份文档每次相同，不同文档各不相同。也支持传入 `cover_image` 与 `logo`。
-- **内置 18 种数据图表与 7 类原生矢量图。** `chart` 支持柱状、堆叠、条形、折线、面积、环/饼、散点、雷达、热力矩阵、瀑布、棒棒糖、坡度、**组合双轴（combo）、仪表盘（gauge）、子弹图（bullet）、气泡图（bubble）、漏斗图（funnel）**；`diagram` 离线绘制**流程图（flow）、甘特图（gantt）、层次树（tree）、时序图（sequence）、思维导图（mindmap）、四象限（quadrant）、架构分层（layers）**，全部自动沿用主题色且文字可选中复制。
+- **主题跟着内容走，也支持企业品牌扩展。** 插件在 53 套内置设计方向（含 8 套通篇暗色主题）中智能推荐，也支持在 `atelier.config.json` 中基于任意内置主题继承并定制专属品牌主题；所有配色均经 OKLCH 与 WCAG 对比度校验。
+- **每份文档都有自己的封面。** 53 套程序化矢量插图由标题种子生成，同一份文档每次相同，不同文档各不相同。也支持传入 `cover_image` 与 `logo`。
+- **内置 21 种数据图表与 7 类原生矢量图。** `chart` 支持柱状、堆叠、条形、折线、面积、环/饼、散点、雷达、热力矩阵、瀑布、棒棒糖、坡度、箱线图、误差棒图、直方图、**组合双轴（combo）、仪表盘（gauge）、子弹图（bullet）、气泡图（bubble）、漏斗图（funnel）**；`diagram` 离线绘制**流程图（flow）、甘特图（gantt）、层次树（tree）、时序图（sequence）、思维导图（mindmap）、四象限（quadrant）、架构分层（layers）**，全部自动沿用主题色且文字可选中复制。
 - **版式是设计好的。** 真实页码的目录、自动图表目录、9 种章节扉页、带章名的页眉、分部页、自动编号的图表、不跨页的图注。中文排版按中文规矩来：中西文自动留白、全角引号、标点挤压。
 - **读得出问题。** 生成后插件把 PDF 读回来，自动收紧版式以消除只剩几行的尾页，检查表格/图表/公式横向溢出与未闭合指令，并把评审意见返回给模型。
 
@@ -106,8 +152,9 @@ npx pdf-atelier tea-notes.md --html-only -o preview.html
 
 | 工具 | 做什么 |
 |---|---|
+| `atelier_check` | 检查正文、配置、图片路径、脚注、公式和图表。返回各类元素数量与警告，预检不启动浏览器 |
 | `atelier_pdf` | 扩展 Markdown → 完整设计好的 PDF |
-| `atelier_themes` | 按系列浏览、按内容推荐，按名称取 47 套可编辑样稿 |
+| `atelier_themes` | 按系列浏览、按内容推荐，按名称取 53 套可编辑样稿 |
 | `atelier_formula` | LaTeX → 不依赖字体的 SVG / PNG |
 | `atelier_figure` | 声明式几何图、函数图 → SVG / PNG |
 | `atelier_convert` | 公式、SVG 或图片文件 → 可嵌入的图片，并清洗外来 SVG |
@@ -125,11 +172,11 @@ npx pdf-atelier tea-notes.md --html-only -o preview.html
 ![图注会自动编号](photo.jpg "wide")
 
 ```chart
-{"type":"radar","x":["香气","厚度","回甘","耐泡","余韵"],"max":10,"series":[{"name":"初焙","values":[9,6.5,8,7.5,8]}],"caption":"12 种图表全部自动沿用主题色"}
+{"type":"radar","x":["香气","厚度","回甘","耐泡","余韵"],"max":10,"series":[{"name":"初焙","values":[9,6.5,8,7.5,8]}],"caption":"示例评分，满分 10 分"}
 ```
 
 ```diagram
-{"type":"flow","direction":"LR","nodes":[{"id":"a","label":"接入","kind":"deep"},{"id":"b","label":"处理","kind":"accent"},{"id":"c","label":"归档","kind":"muted"}],"edges":[{"from":"a","to":"b","label":"校验"},{"from":"b","to":"c"}],"caption":"零依赖离线矢量流程图（还支持 gantt 与 tree）"}
+{"type":"flow","direction":"LR","nodes":[{"id":"a","label":"接入","kind":"deep"},{"id":"b","label":"处理","kind":"accent"},{"id":"c","label":"归档","kind":"muted"}],"edges":[{"from":"a","to":"b","label":"校验"},{"from":"b","to":"c"}],"caption":"零依赖离线矢量流程图"}
 ```
 
 ```figure
@@ -225,7 +272,7 @@ npm run samples
 npm run gallery
 ```
 
-`npm run gallery` 用 Chrome 渲染 30 份图文样稿，再用 Poppler 的 `pdftoppm` 或 Python `pymupdf` 生成封面、内页和 `TEMPLATES.md`。也可以用 `npm run gallery -- monolith kiln` 只重绘指定主题。
+`npm run gallery` 用 Chrome 渲染 53 份图文样稿，再用 Poppler 的 `pdftoppm` 或 Python `pymupdf` 生成封面、内页和 `TEMPLATES.md`。也可以用 `npm run gallery -- monolith kiln` 只重绘指定主题。
 
 `npm run fonts` 从开发依赖里挑出主题用到的字体文件，重新生成 `assets/fonts`。
 

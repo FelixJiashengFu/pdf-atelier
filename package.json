@@ -1,7 +1,7 @@
 {
   "name": "dsh-pdf-atelier",
-  "version": "0.4.0",
-  "description": "PDF atelier for DeepSeek Harness & CLI: turn Markdown into art-directed PDFs, 16:9 decks, two-column papers, resumes and letters with 47 themes, 14 cover layouts, 18 chart types, 7 native SVG diagram engines, project configs and rich layout components.",
+  "version": "0.5.0",
+  "description": "Markdown to art-directed PDFs with 53 editable designs, 21 chart types, 7 SVG diagram engines, LaTeX, offline preflight and strict export. Standalone CLI and DeepSeek Harness plugin.",
   "type": "module",
   "main": "lib/index.js",
   "bin": {
@@ -21,7 +21,9 @@
     "icon.svg",
     "cordis.patch.yml",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "docs/",
+    "examples/"
   ],
   "keywords": [
     "dsh",

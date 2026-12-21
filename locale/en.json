@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "PDF Atelier",
-    "description": "Typeset Markdown reports, books and handouts with 43 themes, 14 cover layouts, 12 chart types, native SVG flow/Gantt/tree diagrams and 43 editable starters. Includes Chinese and English typography, paginated contents, LaTeX, CLI and image conversion."
+    "description": "Typeset Markdown with 53 editable themes, 14 covers, 21 charts, 7 SVG diagram engines and LaTeX. Includes offline preflight, strict export, paginated contents and a CLI."
   }
 }

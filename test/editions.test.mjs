@@ -26,14 +26,14 @@ test('every font URL is packaged, including quoted WenKai subsets', () => {
 
 test('the catalogue, tool schema, recommendations and starters stay in sync', async () => {
   const all = (await browse({})).themes
-  assert.equal(all.length, 47)
-  assert.equal(EDITION_IDS.length, 34)
-  assert.equal(STARTER_IDS.length, 47)
-  assert.equal(MOTIFS.length, 47)
-  assert.deepEqual(COLLECTIONS, ['classic', 'study', 'arts', 'nature', 'work', 'life', 'present'])
+  assert.equal(all.length, 53)
+  assert.equal(EDITION_IDS.length, 40)
+  assert.equal(STARTER_IDS.length, 53)
+  assert.equal(MOTIFS.length, 53)
+  assert.deepEqual(COLLECTIONS, ['classic', 'study', 'arts', 'nature', 'work', 'life', 'present', 'research'])
   assert.deepEqual(tools.get('atelier_pdf').parameters.properties.cover_layout.enum, COVERS)
   assert.equal((await browse({ collection: 'classic' })).themes.length, 13)
-  for (const col of ['study', 'arts', 'nature', 'work', 'life']) {
+  for (const col of ['study', 'arts', 'nature', 'work', 'life', 'research']) {
     assert.equal((await browse({ collection: col })).themes.length, 6, col)
   }
   assert.equal((await browse({ collection: 'present' })).themes.length, 4, 'present')
@@ -97,4 +97,33 @@ test('a cover override accepts local artwork, while a short article gets an inse
   assert.equal(short.cover_layout, 'masthead')
   assert.match(fs.readFileSync(short.html_path, 'utf8'), /<header class="mast-plate">/)
   await assert.rejects(render({ ...starter('fern'), cover_layout: 'missing' }), /cover_layout/)
+})
+
+test('every bundled starter passes source preflight, including its charts and formulas', async () => {
+  for (const id of STARTER_IDS) {
+    const { path, ...sample } = starter(id)
+    const report = await tools.get('atelier_check').execute(sample, {})
+    assert.deepEqual(report.warnings, [], id)
+    assert.equal(report.theme, id)
+    assert.equal(report.ok, true)
+    for (const kind of ['figure', 'chart', 'diagram']) {
+      const fences = sample.body.match(new RegExp('^(?:~~~|`{3})' + kind + '\\b', 'gm')) ?? []
+      assert.equal(report.elements[kind + 's'], fences.length, id + ' ' + kind)
+    }
+  }
+})
+
+test('the gallery includes the editable starter and real artwork for every theme', () => {
+  const repo = path.resolve(import.meta.dirname, '..')
+  const gallery = fs.readFileSync(path.join(repo, 'TEMPLATES.md'), 'utf8')
+  const samples = [...gallery.matchAll(/^```json\n([\s\S]*?)\n```/gm)].map(m => JSON.parse(m[1]))
+  assert.equal(samples.length, STARTER_IDS.length)
+  for (const id of STARTER_IDS) {
+    const sample = samples.find(s => s.theme === id)
+    assert.equal(sample.body, starter(id).body, id)
+    assert.ok(gallery.includes('### ' + id + '\n'), id)
+  }
+  for (const [, image] of gallery.matchAll(/!\[.*?\]\((media\/editions\/[^)]+)\)/g)) {
+    assert.ok(fs.statSync(path.join(repo, image)).size > 1000, image)
+  }
 })

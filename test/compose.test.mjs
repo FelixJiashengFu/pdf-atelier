@@ -112,7 +112,7 @@ test('output cannot leave the workspace, and bad arguments are named', async () 
   await assert.rejects(composePdf({ path: 'a.pdf', title: 'x', body: 'y', motif: 'nope' }, { root }), /motif/)
 })
 
-test('the plugin registers all six tools under its own names and steers the prompt', async () => {
+test('the plugin registers all seven tools under its own names and steers the prompt', async () => {
   const registered = new Map()
   const sections = []
   const ctx = {
@@ -125,7 +125,7 @@ test('the plugin registers all six tools under its own names and steers the prom
   }
   assert.equal(name, 'pdf-atelier')
   apply(ctx, {})
-  assert.deepEqual([...registered.keys()].sort(), ['atelier_convert', 'atelier_document', 'atelier_figure', 'atelier_formula', 'atelier_pdf', 'atelier_themes'])
+  assert.deepEqual([...registered.keys()].sort(), ['atelier_check', 'atelier_convert', 'atelier_document', 'atelier_figure', 'atelier_formula', 'atelier_pdf', 'atelier_themes'])
   for (const def of registered.values()) assert.ok(!/math_(formula|figure|convert|document)/.test(def.description), def.name)
   assert.equal(sections.length, 1)
   const text = sections[0].text({ scope: undefined })

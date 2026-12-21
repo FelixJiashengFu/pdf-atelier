@@ -1,0 +1,31 @@
+name: PDF Atelier tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.19.0'
+          cache: npm
+      - run: npm ci
+      - run: google-chrome --version
+      - run: npm test
+      - name: Check the packaged CLI
+        run: |
+          archive=$(npm pack --silent)
+          mkdir -p smoke
+          npm install --prefix smoke --no-audit --no-fund "./$archive"
+          smoke/node_modules/.bin/pdf-atelier smoke/node_modules/dsh-pdf-atelier/examples/measurement.md --check --json
