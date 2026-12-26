@@ -2,9 +2,9 @@
 
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的 Markdown 排版插件与独立 CLI。用同一份正文，可以排成带扉页的研究报告、藏书风格的长文、16:9 演示幻灯片、双栏学术论文、个人简历、正式信函，也可以做成一页讲义或手账。
 
-**53 套主题（8 大系列）　·　8 种文档形态　·　14 种封面构图　·　21 种数据图表　·　7 类原生矢量图　·　项目级配置与自定义品牌主题**
+**53 套主题（8 大系列）　·　8 种文档形态　·　14 种封面构图　·　27 种数据图表　·　13 类原生矢量图　·　多源整合（Include / CSV / 代码 / BibTeX / 交叉引用）　·　并发批处理与增量缓存**
 
-[浏览全套模板与实图](TEMPLATES.md) · [查找 21 种图表的 JSON 写法](docs/charts.md) · [下载统计练习源稿](examples/measurement.md) · [预检和批量导出](#预检和批量导出)
+[浏览全套模板与实图](TEMPLATES.md) · [查找 27 种图表的 JSON 写法](docs/charts.md) · [下载统计练习源稿](examples/measurement.md) · [预检、多源整合与高速导出](#预检和批量导出)
 
 ## 研究与学习 · research
 
@@ -104,8 +104,11 @@ pdf-atelier themes --collection present
 # 导出带 YAML Frontmatter 的可编辑样稿
 pdf-atelier starter slate > pitch.md
 
-# 渲染单文件、开启监听模式、批量渲染目录，或仅导出 HTML 预览
+# 渲染单文件、多文件合并成一本书、按清单构建、开启高速并发批处理 / 增量缓存 / 热监听
 pdf-atelier pitch.md -o pitch.pdf --doc-type deck --page-size 16:9
+pdf-atelier chapters/ --merge -o handbook.pdf --bib refs.bib --toc
+pdf-atelier build atelier.book.json -o complete-report.pdf
+pdf-atelier docs/ -o dist/ --concurrency 4 --cache
 pdf-atelier docs/ -o dist/ --watch
 pdf-atelier tea-notes.md --html-only -o preview.html
 ```
@@ -117,7 +120,11 @@ pdf-atelier starter optics > optics.md
 pdf-atelier optics.md --check
 pdf-atelier optics.md --strict -o report.pdf
 pdf-atelier docs/ --check --json
+pdf-atelier draft.md --fast -o draft.pdf
 ```
+
+- **多源内容整合**：支持 `--merge` 将多份 Markdown（自动剥离次文件 Frontmatter、按文件目录解析相对图片）或整目录合并为单本 PDF，也支持 `pdf-atelier build atelier.book.json` 按分部/章节清单构建；正文内支持 `[[include:file.md section="..." shift=1]]`、`[[code:file.py lines="1-30" hl="10-12" numbers]]`、`:::table src="data.csv" sort="..." summary=true :::`、图表 `"src":"data.csv"` 直连、BibTeX 文献引用 `[@key]` 与 `@fig:id` / `@tbl:id` / `@eq:id` / `@sec:id` 交叉引用。
+- **高速渲染架构**：内置按文档字符集与主题裁剪的字体子集内联、单标签页内原地回填目录页码与版式密度（免重加载）、`outlineOnly` 快速目录探测与按需操作符检查、MathJax/矢量纹样 LRU 缓存、多标签页并发批处理（`--concurrency`）、热浏览器 `--watch`（联动跟踪所有引入文件）、SHA-256 增量缓存（`--cache`）与 `--fast` 草稿模式。
 
 - **预检**会逐份解析源文件，检查标题、主题、配置、图片路径、代码围栏、脚注、公式和图表。`--check` 不启动 Chrome，也不写出文档。`--json` 返回数组，每个输入都有 `input` 和 `ok`。警告和错误都会令退出码为 1。可在构建脚本中先预检、再导出。
 - **严格导出**会在写入前检查警告，包括打印时图片解码失败、部分元素超宽和幻灯片多出页面。出错时保留已有 PDF。普通导出仍可带警告生成，排版建议 `review` 不会阻断导出。自动检查有范围限制，交付前请查看实际页面。
@@ -142,7 +149,7 @@ node bin/pdf-atelier.mjs examples/measurement.md --strict -o samples/measurement
 
 - **主题跟着内容走，也支持企业品牌扩展。** 插件在 53 套内置设计方向（含 8 套通篇暗色主题）中智能推荐，也支持在 `atelier.config.json` 中基于任意内置主题继承并定制专属品牌主题；所有配色均经 OKLCH 与 WCAG 对比度校验。
 - **每份文档都有自己的封面。** 53 套程序化矢量插图由标题种子生成，同一份文档每次相同，不同文档各不相同。也支持传入 `cover_image` 与 `logo`。
-- **内置 21 种数据图表与 7 类原生矢量图。** `chart` 支持柱状、堆叠、条形、折线、面积、环/饼、散点、雷达、热力矩阵、瀑布、棒棒糖、坡度、箱线图、误差棒图、直方图、**组合双轴（combo）、仪表盘（gauge）、子弹图（bullet）、气泡图（bubble）、漏斗图（funnel）**；`diagram` 离线绘制**流程图（flow）、甘特图（gantt）、层次树（tree）、时序图（sequence）、思维导图（mindmap）、四象限（quadrant）、架构分层（layers）**，全部自动沿用主题色且文字可选中复制。
+- **内置 27 种数据图表与 13 类原生矢量图。** `chart` 支持柱状、堆叠、条形、折线（含置信区间阴影带与线性趋势线）、面积、环/饼、散点（含 OLS 回归拟合与 $R^2$）、雷达、热力矩阵、瀑布、棒棒糖、坡度、箱线图、误差棒图、直方图、组合双轴（combo）、仪表盘（gauge）、子弹图（bullet）、气泡图（bubble）、漏斗图（funnel），以及新增的**矩形树图（treemap）、桑基流向图（sankey）、哑铃对比图（dumbbell）、双向对比条形图（diverging）、核密度曲线（kde）、日历热力图（calendar）**，并可直接 `"src"` 绑定本地 CSV/TSV/JSON；`diagram` 离线绘制**流程图（flow）、甘特图（gantt）、层次树（tree）、时序图（sequence）、思维导图（mindmap）、四象限（quadrant）、架构分层（layers）**，以及新增的**实体关系图（er/schema）、状态机（state）、多泳道路线图（roadmap）、维恩图（venn）、循环闭环（cycle）、鱼骨因果图（fishbone）**，全部自动沿用主题色且文字可选中复制。
 - **版式是设计好的。** 真实页码的目录、自动图表目录、9 种章节扉页、带章名的页眉、分部页、自动编号的图表、不跨页的图注。中文排版按中文规矩来：中西文自动留白、全角引号、标点挤压。
 - **读得出问题。** 生成后插件把 PDF 读回来，自动收紧版式以消除只剩几行的尾页，检查表格/图表/公式横向溢出与未闭合指令，并把评审意见返回给模型。
 
@@ -207,8 +214,9 @@ Table: 紧贴表格前的这一行是表注。
 ````
 
 全部组件：
-- **提示与学术**：`key`、`note`、`tip`、`warn`、`example`、`summary`、`abstract`、`theorem`、`definition`、`lemma`、`corollary`、`proposition`、`remark`、`proof`（末尾自动附 `∎`）、`refs` / `references`（文献列表）
-- **信息与结构**：`lead`、`quote`、`stats`、`steps`、`timeline`、`glossary`、`kv`、`checklist`、`bars`、`proscons`、`badges`、`flow`、`qa`、`cards`、`columns`、`compare`、`pricing` / `tiers`（方案报价卡）、`signature`（正式签章区）、`matrix`（2×2 矩阵）、`aside`、`part`、`pagebreak`
+- **提示与学术**：`key`、`note`、`tip`、`warn`、`example`、`summary`、`abstract`、`theorem`、`definition`、`lemma`、`corollary`、`proposition`、`remark`、`proof`（末尾自动附 `∎`）、`equation`（编号公式与符号说明表）、`panel` / `subfigures`（科研 `(a)(b)(c)` 多图联排）、`refs` / `references`（文献列表）与 `[[bibliography]]`（BibTeX 自动文献表）
+- **信息、工程与结构**：`lead`、`hero` / `banner`（焦点横幅）、`tldr` / `takeaways`（核心结论卡）、`quote`、`stats`、`kpi`（趋势徽章 + 迷你折线）、`steps`、`timeline`、`glossary`、`kv`、`checklist`、`scorecard` / `rubric`（评分卡）、`bars`、`proscons`、`diff`（并排/行内变更对比）、`api` / `protocol`（接口与实验规格卡）、`table`（CSV/TSV/JSON 数据驱动表格 + 自动汇总行）、`badges`、`flow`、`qa`、`chat` / `transcript`（多角色对话实录）、`profile` / `team`（作者/成员卡）、`cards`、`columns`、`compare`、`pricing` / `tiers`（方案报价卡）、`signature`（正式签章区）、`matrix`（2×2 矩阵）、`aside`、`part`、`pagebreak`
+- **行内微组件与多源指令**：`==高亮==`、`[[kbd:Cmd+K]]`、`[[pill:标签|accent]]`、`[[spark:12,18,24,31]]`、`[[qr:https://...]]`、`[[var:变量名]]`、`[@citekey]`、`@fig:id` / `@tbl:id` / `@eq:id` / `@sec:id`、`[[include:file.md]]`、`[[code:file.py]]`
 
 ## 经典系列 · `classic`
 

@@ -206,3 +206,53 @@
 ```chart
 {"type":"funnel","stages":[{"label":"邀请","value":100},{"label":"报名","value":70},{"label":"出席","value":56}]}
 ```
+
+## 结构、流向与高级对比
+
+### 矩形树图 · treemap
+
+按面积比例展示组成与层级归属，支持可选 `group` 分组着色。
+
+```chart
+{"type":"treemap","items":[{"label":"计算集群","value":42,"group":"算力"},{"label":"存储","value":18,"group":"算力"},{"label":"研发人力","value":26,"group":"团队"},{"label":"安全合规","value":14,"group":"运维"}],"unit":" 万"}
+```
+
+### 桑基流向图 · sankey
+
+按流量宽度展示多阶段转化或预算分配，传入 `links: [{from, to, value}]`。
+
+```chart
+{"type":"sankey","links":[{"from":"预算总额","to":"研发","value":60},{"from":"预算总额","to":"基础设施","value":40},{"from":"研发","to":"核心引擎","value":38},{"from":"研发","to":"测试验证","value":22},{"from":"基础设施","to":"算力","value":40}],"unit":" 万"}
+```
+
+### 哑铃对比图 · dumbbell
+
+直观对比同一类别的前后变化或双方案差距，自动标注差值。
+
+```chart
+{"type":"dumbbell","names":["v0.5","v0.6"],"items":[{"label":"单页简报","start":713,"end":173},{"label":"长文档","start":2379,"end":897},{"label":"六篇批处理","start":4262,"end":1170}],"unit":" ms"}
+```
+
+### 双向对比条形图 · diverging
+
+以零线为中轴向两侧延展，适合满意度调查、净增减与正负偏差对比。
+
+```chart
+{"type":"diverging","x":["排版美观","编译速度","多源整合"],"series":[{"name":"不满意","values":[-8,-15,-12]},{"name":"满意","values":[92,85,88]}],"unit":"%"}
+```
+
+### 核密度分布图 · kde
+
+基于高斯核与 Silverman 带宽准则绘制连续概率密度曲线与中位数虚线，支持单组或多组对比。
+
+```chart
+{"type":"kde","series":[{"name":"基线","values":[48,51,53,55,58,61,64,68]},{"name":"优化后","values":[18,21,22,24,25,27,29,31]}],"x_label":"延迟 (ms)"}
+```
+
+### 日历热力图 · calendar
+
+按周与星期排列每日数值强度，适合提交记录、实验频次与打卡日志。
+
+```chart
+{"type":"calendar","data":[{"date":"2026-01-05","value":3},{"date":"2026-01-06","value":7},{"date":"2026-01-08","value":2},{"date":"2026-01-12","value":9},{"date":"2026-01-15","value":5},{"date":"2026-01-20","value":8}]}
+```
