@@ -6,6 +6,8 @@
 
 [浏览全套模板与实图](TEMPLATES.md) · [查找 27 种图表的 JSON 写法](docs/charts.md) · [下载统计练习源稿](examples/measurement.md) · [预检、多源整合与高速导出](#预检和批量导出)
 
+<a href="https://github.com/FelixJiashengFu/pdf-atelier#start-of-content" title="打开仓库后，点击右上角的 Star"><img src=".github/star-zh.svg" width="182" height="36" alt="在 GitHub 点星 · pdf-atelier"></a>
+
 ## 研究与学习 · research
 
 | [分子轨道 · orbital](TEMPLATES.md#orbital) | [光路手记 · optics](TEMPLATES.md#optics) | [残差方格 · residual](TEMPLATES.md#residual) |
